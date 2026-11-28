@@ -411,3 +411,9 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
   transform: rotate(-10.4deg); transform-origin: left bottom;
   filter: drop-shadow(0 .06em .1em rgba(0, 0, 0, .35));
 }
+
+/* Frase del encabezado: sencilla y limpia */
+.hero__frase {
+  font-family: var(--fuente); font-style: normal; font-weight: 600;
+  color: var(--blanco); font-size: clamp(1.05rem, 4.4vw, 1.3rem); line-height: 1.35;
+}
