@@ -22,7 +22,7 @@ const CONFIG = {
   nombreEvento: "La Navidad Se Ve en Bucaramanga",
 
   organizacion: "Se Ve en Bucaramanga",
-  frase: "Hagamos que la Navidad sea diferente para 5 familias",
+  frase: "5 familias, 5 cenas",
 
   // Texto que se muestra en el encabezado
   fechasCenas: "11 al 15 de diciembre de 2026",
