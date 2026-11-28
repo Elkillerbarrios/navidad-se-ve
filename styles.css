@@ -78,7 +78,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 
 .hero__contenido { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
 .hero__logo {
-  width: min(230px, 62vw); height: auto; margin: 0 auto 14px;
+  width: 100%; height: auto; margin: 0;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .35));
 }
 .hero__etiqueta {
@@ -394,3 +394,20 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
 }
 .hero__frase { font-style: italic; }
 .hero__titulo, .hero__frase { text-wrap: balance; }
+
+/* ---------- "LA NAVIDAD" sobre el logo ----------
+   Mismo ángulo que el logo (-10,4°). Las medidas en cqw son % del ancho
+   del logo, así el texto crece y se achica junto con la imagen. */
+.marca-evento {
+  position: relative; width: min(270px, 72vw); margin: 0 auto 14px;
+  container-type: inline-size;
+}
+.marca-evento__la {
+  position: absolute; left: 6.5%; top: 16.5cqw; z-index: 1;
+  font-family: "Saira", "Arial Black", sans-serif; font-weight: 900;
+  font-size: 10.5cqw; line-height: 1; letter-spacing: .01em; white-space: nowrap;
+  color: #eeece8;
+  -webkit-text-stroke: .14em var(--azul); paint-order: stroke fill;
+  transform: rotate(-10.4deg); transform-origin: left bottom;
+  filter: drop-shadow(0 .06em .1em rgba(0, 0, 0, .35));
+}

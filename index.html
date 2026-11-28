@@ -15,15 +15,19 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Saira:wght@900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="hero">
     <div class="nieve" aria-hidden="true"></div>
     <div class="hero__contenido">
-      <img class="hero__logo" src="assets/logo.png" alt="Se Ve en Bucaramanga" width="640" height="497">
-      <h1 class="hero__titulo" id="nombre-evento">La Navidad Se Ve en Bucaramanga</h1>
+      <!-- "LA NAVIDAD" va inclinado encima del logo, con el mismo ángulo -->
+      <div class="marca-evento">
+        <span class="marca-evento__la" aria-hidden="true">LA NAVIDAD</span>
+        <img class="hero__logo" src="assets/logo.png" alt="" width="640" height="497">
+      </div>
+      <h1 class="visually-hidden" id="nombre-evento">La Navidad Se Ve en Bucaramanga</h1>
       <p class="hero__frase" id="frase">Hagamos que la Navidad sea diferente para 5 familias</p>
       <ul class="hero__datos">
         <li><span aria-hidden="true">📅</span> Cenas: <strong id="fechas-cenas"></strong></li>
