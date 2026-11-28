@@ -1,0 +1,222 @@
+/* ==========================================================================
+   DATOS DE LA PÁGINA — este es el ÚNICO archivo que necesitas editar.
+   --------------------------------------------------------------------------
+   Reglas básicas para no dañar nada:
+   • Los textos van entre comillas: "así".
+   • Cada elemento de una lista termina en coma: { ... },
+   • No borres las llaves { } ni los corchetes [ ].
+   • Lo que va después de // es un comentario: la página lo ignora.
+   • Guarda el archivo y recarga la página para ver los cambios.
+
+   PRIVACIDAD: nunca escribas aquí nombres, fotos, direcciones ni datos que
+   identifiquen a los niños o a las familias. Usa solo códigos (R-01, P-01).
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. CONFIGURACIÓN GENERAL
+   -------------------------------------------------------------------------- */
+const CONFIG = {
+  // Nombre del evento. Mientras diga "POR DEFINIR", la página muestra
+  // "La Navidad Se Ve en Bucaramanga".
+  nombreEvento: "La Navidad Se Ve en Bucaramanga",
+
+  organizacion: "Se Ve en Bucaramanga",
+  frase: "Hagamos que la Navidad sea diferente para 5 familias",
+
+  // Texto que se muestra en el encabezado
+  fechasCenas: "11 al 15 de diciembre de 2026",
+
+  // Último día para recibir donaciones, en formato AAAA-MM-DD.
+  // Al terminar ese día, los botones "Quiero ayudar" se desactivan solos.
+  fechaLimiteDonaciones: "2026-12-05",
+
+  lugar: "Parques de Bucaramanga",
+
+  // Número de WhatsApp que recibe los mensajes: código de país + número,
+  // SOLO dígitos, sin +, espacios ni guiones. Ejemplo: "573001234567"
+  numeroWhatsApp: "573128038959",
+
+  // Redes y correo para el pie de página (déjalos en "" si no aplican)
+  instagram: "",   // ejemplo: "seveenbucaramanga" (sin @)
+  correo: ""       // ejemplo: "hola@ejemplo.com"
+};
+
+
+/* --------------------------------------------------------------------------
+   2. LAS CENAS (una por familia)
+   --------------------------------------------------------------------------
+   • fecha: formato AAAA-MM-DD, por ejemplo "2026-12-11".
+   • hora:  como quieras que se lea, por ejemplo "6:00 p. m."
+   • parque: nombre del parque, por ejemplo "Parque San Pío".
+   Puede haber hasta 2 cenas el mismo día (usan el mismo juego de mesa).
+   Las cenas del mismo día se agrupan solas en la sección "Las cenas".
+   -------------------------------------------------------------------------- */
+const CENAS = [
+  { numero: 1, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
+  { numero: 2, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
+  { numero: 3, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
+  { numero: 4, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
+  { numero: 5, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" }
+];
+
+
+/* --------------------------------------------------------------------------
+   3. CATEGORÍAS (el orden aquí es el orden de las pestañas)
+   -------------------------------------------------------------------------- */
+const CATEGORIAS = [
+  { id: "logistica", nombre: "Logística",          icono: "🪑" },
+  { id: "comida",    nombre: "Comida",             icono: "🍽️" },
+  { id: "bebidas",   nombre: "Bebidas",            icono: "🥤" },
+  { id: "regalos",   nombre: "Regalos de Navidad", icono: "🎁" },
+  { id: "ropa",      nombre: "Ropa",               icono: "👕" }
+];
+
+
+/* --------------------------------------------------------------------------
+   4. ÍTEMS
+   --------------------------------------------------------------------------
+   Campos de cada ítem:
+   • id:          palabra única, sin espacios ni tildes (no la repitas).
+   • categoria:   "logistica", "comida", "bebidas", "regalos" o "ropa".
+   • nombre:      lo que se ve en la tarjeta.
+   • detalle:     (opcional) texto pequeño debajo del nombre.
+   • cantidad:    número o texto, por ejemplo 2 o "por definir".
+   • tipo:        "reutilizable" → se consigue una vez y sirve para las 5 cenas.
+                  "porCena"      → se necesita uno para cada cena.
+   • precioAprox: número SIN puntos (25000) o null si no aplica.
+                  En "porCena" es el precio para UNA cena.
+   • formasDeAyuda: una o varias de estas, entre comillas:
+                  "donar", "prestar", "preparar" (Lo preparo yo),
+                  "hacer" (Lo hago yo), "apadrinar".
+   • estado:
+       - En "reutilizable", regalos y ropa: "disponible", "parcial" o "comprometido".
+       - En "porCena": el estado de CADA cena, así:
+         estado: { 1: "comprometido", 2: "disponible", 3: "parcial", 4: "disponible", 5: "disponible" }
+   • imagen:      ruta de la foto dentro de assets/img/. Si la foto no existe,
+                  se muestra el icono.
+   • icono:       emoji de respaldo cuando no hay foto.
+
+   ⚠️ Los precios son APROXIMADOS y de ejemplo: revísalos antes de publicar.
+   -------------------------------------------------------------------------- */
+const ITEMS = [
+
+  /* ---------- LOGÍSTICA · se usa en las 5 cenas ---------- */
+  { id: "mesas", categoria: "logistica", nombre: "Mesas", cantidad: 2,
+    tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["donar", "prestar"],
+    estado: "disponible", imagen: "assets/img/mesa.jpg", icono: "🪵" },
+
+  { id: "sillas", categoria: "logistica", nombre: "Sillas", cantidad: 6,
+    tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["donar", "prestar"],
+    estado: "disponible", imagen: "assets/img/silla.jpg", icono: "🪑" },
+
+  { id: "mantel", categoria: "logistica", nombre: "Mantel blanco", cantidad: 1,
+    tipo: "reutilizable", precioAprox: 45000, formasDeAyuda: ["donar", "prestar"],
+    estado: "disponible", imagen: "assets/img/mantel.jpg", icono: "🧺" },
+
+  { id: "camino-mesa", categoria: "logistica", nombre: "Camino de mesa rojo", cantidad: 1,
+    tipo: "reutilizable", precioAprox: 25000, formasDeAyuda: ["donar", "prestar"],
+    estado: "disponible", imagen: "assets/img/camino-mesa.jpg", icono: "🎀" },
+
+  { id: "candelabro", categoria: "logistica", nombre: "Candelabro", cantidad: 1,
+    tipo: "reutilizable", precioAprox: 40000, formasDeAyuda: ["donar", "prestar"],
+    estado: "disponible", imagen: "assets/img/candelabro.jpg", icono: "🕯️" },
+
+  { id: "jarron", categoria: "logistica", nombre: "Jarrón", cantidad: 1,
+    tipo: "reutilizable", precioAprox: 30000, formasDeAyuda: ["donar", "prestar"],
+    estado: "disponible", imagen: "assets/img/jarron.jpg", icono: "🏺" },
+
+  { id: "transporte", categoria: "logistica", nombre: "Transporte de mesas y sillas entre parques",
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["prestar", "hacer"],
+    detalle: "Un carro o camioneta para llevar el juego de mesa de un parque a otro.",
+    estado: "disponible", imagen: "assets/img/transporte.jpg", icono: "🚚" },
+
+  /* ---------- LOGÍSTICA · una por cena ---------- */
+  { id: "platos", categoria: "logistica", nombre: "Juego de platos plásticos", cantidad: 1,
+    tipo: "porCena", precioAprox: 15000, formasDeAyuda: ["donar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/platos.jpg", icono: "🍽️" },
+
+  { id: "servilletas", categoria: "logistica", nombre: "Servilletas decoradas", cantidad: 1,
+    tipo: "porCena", precioAprox: 8000, formasDeAyuda: ["donar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/servilletas.jpg", icono: "🧻" },
+
+  { id: "flores", categoria: "logistica", nombre: "Flores (arreglo pequeño)", cantidad: 1,
+    tipo: "porCena", precioAprox: 25000, formasDeAyuda: ["donar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/flores.jpg", icono: "💐" },
+
+  /* ---------- COMIDA · una por cena ---------- */
+  { id: "natilla", categoria: "comida", nombre: "Natilla", cantidad: "por definir",
+    tipo: "porCena", precioAprox: 30000, formasDeAyuda: ["donar", "preparar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/natilla.jpg", icono: "🍮" },
+
+  { id: "bunuelos", categoria: "comida", nombre: "Buñuelos", cantidad: "por definir",
+    tipo: "porCena", precioAprox: 25000, formasDeAyuda: ["donar", "preparar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/bunuelos.jpg", icono: "🧆" },
+
+  { id: "pure", categoria: "comida", nombre: "Puré de papa", cantidad: "por definir",
+    tipo: "porCena", precioAprox: 20000, formasDeAyuda: ["donar", "preparar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/pure.jpg", icono: "🥔" },
+
+  { id: "ensalada", categoria: "comida", nombre: "Ensalada agridulce", cantidad: "por definir",
+    tipo: "porCena", precioAprox: 20000, formasDeAyuda: ["donar", "preparar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/ensalada.jpg", icono: "🥗" },
+
+  { id: "rollo-carne", categoria: "comida", nombre: "Rollo de carne", cantidad: "por definir",
+    tipo: "porCena", precioAprox: 60000, formasDeAyuda: ["donar", "preparar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/rollo-carne.jpg", icono: "🍖" },
+
+  /* ---------- BEBIDAS · una por cena ---------- */
+  { id: "kola-hipinto", categoria: "bebidas", nombre: "Kola Hipinto",
+    detalle: "La gaseosa típica de Santander.", cantidad: 1,
+    tipo: "porCena", precioAprox: 8000, formasDeAyuda: ["donar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/kola-hipinto.jpg", icono: "🥤" },
+
+  { id: "hielo", categoria: "bebidas", nombre: "Hielo", cantidad: 1,
+    tipo: "porCena", precioAprox: 5000, formasDeAyuda: ["donar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/hielo.jpg", icono: "🧊" },
+
+  { id: "limon", categoria: "bebidas", nombre: "Limón", cantidad: 1,
+    tipo: "porCena", precioAprox: 4000, formasDeAyuda: ["donar"],
+    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    imagen: "assets/img/limon.jpg", icono: "🍋" },
+
+  /* ---------- REGALOS DE NAVIDAD · EJEMPLOS, reemplázalos ----------
+     nombre: solo un código (R-01, R-02...). detalle: "Niño/Niña · edad · regalo".
+     ¡Nunca el nombre del niño o la niña! */
+  { id: "regalo-r01", categoria: "regalos", nombre: "Regalo R-01", detalle: "Niña · 7 años · Muñeca",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 50000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🎁" },
+
+  { id: "regalo-r02", categoria: "regalos", nombre: "Regalo R-02", detalle: "Niño · 5 años · Carro a control remoto",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 60000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🎁" },
+
+  { id: "regalo-r03", categoria: "regalos", nombre: "Regalo R-03", detalle: "Niña · 10 años · Kit de pintura",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 40000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🎁" },
+
+  /* ---------- ROPA · EJEMPLOS, reemplázalos ----------
+     Un paquete por persona: camisa + pantalón (+ zapatos opcional).
+     nombre: solo un código (P-01...). detalle: tipo de persona y tallas. */
+  { id: "ropa-p01", categoria: "ropa", nombre: "Paquete P-01", detalle: "Adulto · Camisa M, Pantalón 32, Zapatos 40",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 120000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" },
+
+  { id: "ropa-p02", categoria: "ropa", nombre: "Paquete P-02", detalle: "Adulta · Blusa S, Pantalón 8",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 100000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+
+  { id: "ropa-p03", categoria: "ropa", nombre: "Paquete P-03", detalle: "Niño · 8 años · Camisa talla 8, Pantalón talla 8, Zapatos 30",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 90000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" }
+];

@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Lógica de la página. No necesitas editar este archivo:
+   todos los datos están en data.js.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------- Textos y utilidades ---------- */
+  const FORMAS = {
+    donar:     { etiqueta: "Donar",         verbo: "donar",          icono: "🎁" },
+    prestar:   { etiqueta: "Prestar",       verbo: "prestar",        icono: "🤝" },
+    preparar:  { etiqueta: "Lo preparo yo", verbo: "preparar",       icono: "👩‍🍳" },
+    hacer:     { etiqueta: "Lo hago yo",    verbo: "encargarme de",  icono: "🙋" },
+    apadrinar: { etiqueta: "Apadrinar",     verbo: "apadrinar",      icono: "⭐" }
+  };
+  const ESTADOS = {
+    disponible:   { etiqueta: "Disponible",   valor: 0 },
+    parcial:      { etiqueta: "Parcial",      valor: 0.5 },
+    comprometido: { etiqueta: "Comprometido", valor: 1 }
+  };
+  const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                 "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const definido = (v) => v != null && String(v).trim() !== "" &&
+    String(v).trim().toUpperCase() !== "POR DEFINIR";
+  const capitalizar = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const pesos = (n) => "$" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  /** "2026-12-11" → {a, m, d, diaSemana} o null si no es una fecha válida */
+  function leerFecha(texto) {
+    if (!definido(texto)) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(texto).trim());
+    if (!m) return null;
+    const a = +m[1], mes = +m[2] - 1, d = +m[3];
+    const f = new Date(Date.UTC(a, mes, d));
+    if (f.getUTCMonth() !== mes) return null;
+    return { a, m: mes, d, diaSemana: f.getUTCDay(), utc: f.getTime() };
+  }
+
+  /** Fecha de hoy en Bucaramanga (o la de ?simularFecha=AAAA-MM-DD para pruebas) */
+  function hoy() {
+    const simulada = new URLSearchParams(location.search).get("simularFecha");
+    if (simulada && leerFecha(simulada)) return leerFecha(simulada);
+    const texto = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Bogota", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(new Date());
+    return leerFecha(texto);
+  }
+
+  const nombreEvento = definido(CONFIG.nombreEvento) ? CONFIG.nombreEvento : "La Navidad Se Ve en Bucaramanga";
+  const limite = leerFecha(CONFIG.fechaLimiteDonaciones);
+  const limiteTexto = limite ? `${limite.d} de ${MESES[limite.m]}` : "la fecha límite";
+  const diasRestantes = limite ? Math.round((limite.utc - hoy().utc) / 86400000) : 1;
+  const cerrado = diasRestantes < 0;
+  const numeroWA = definido(CONFIG.numeroWhatsApp) ? String(CONFIG.numeroWhatsApp).replace(/\D/g, "") : "";
+
+  /* ---------- Cenas ---------- */
+  const cenas = CENAS.slice().sort((x, y) => x.numero - y.numero);
+
+  function fechaCorta(cena) {
+    const f = leerFecha(cena.fecha);
+    return f ? `${f.d} ${MESES_CORTOS[f.m]}` : "";
+  }
+  /** "Cena 1 – viernes 11 dic, 6:00 p. m." */
+  function textoCena(cena) {
+    const f = leerFecha(cena.fecha);
+    const partes = [];
+    if (f) partes.push(`${DIAS[f.diaSemana]} ${f.d} ${MESES_CORTOS[f.m]}`);
+    if (definido(cena.hora)) partes.push(cena.hora);
+    return `Cena ${cena.numero}` + (partes.length ? " – " + partes.join(", ") : "");
+  }
+
+  /* ---------- Estados y progreso ---------- */
+  const normEstado = (e) => {
+    const k = String(e || "disponible").trim().toLowerCase();
+    return ESTADOS[k] ? k : "disponible";
+  };
+  const estadoCena = (item, num) =>
+    normEstado(item.estado && typeof item.estado === "object" ? item.estado[num] : "disponible");
+
+  /** Cada combinación ítem + cena cuenta como un espacio por cubrir */
+  function espacios(item) {
+    if (item.tipo === "porCena") return cenas.map((c) => estadoCena(item, c.numero));
+    return [normEstado(item.estado)];
+  }
+  function estadoGeneral(item) {
+    const e = espacios(item);
+    if (e.every((x) => x === "comprometido")) return "comprometido";
+    if (e.some((x) => x !== "disponible")) return "parcial";
+    return "disponible";
+  }
+  function progreso(items) {
+    let total = 0, cubierto = 0, completos = 0;
+    items.forEach((it) => espacios(it).forEach((e) => {
+      total += 1; cubierto += ESTADOS[e].valor; if (e === "comprometido") completos += 1;
+    }));
+    return { total, completos, pct: total ? Math.round((cubierto / total) * 100) : 0 };
+  }
+  function pintarBarra(el, pct) {
+    el.setAttribute("aria-valuenow", pct);
+    el.querySelector(".barra__relleno").style.width = pct + "%";
+  }
+
+  /* ---------- Encabezado, contador y progreso ---------- */
+  function pintarEncabezado() {
+    $("#nombre-evento").textContent = nombreEvento;
+    document.title = nombreEvento;
+    $("#frase").textContent = CONFIG.frase || "";
+    $("#fechas-cenas").textContent = CONFIG.fechasCenas || "";
+    $("#lugar").textContent = CONFIG.lugar || "";
+
+    const c = $("#contador");
+    if (cerrado) {
+      c.classList.add("contador--cerrado");
+      c.innerHTML = `<span class="contador__icono" aria-hidden="true">🎄</span>
+        <span class="contador__texto">Donaciones cerradas, ¡gracias!</span>`;
+    } else if (diasRestantes === 0) {
+      c.innerHTML = `<span class="contador__num">¡Hoy!</span>
+        <span class="contador__texto">Es el último día para cerrar donaciones (${esc(limiteTexto)})</span>`;
+    } else {
+      c.innerHTML = `<span class="contador__pre">${diasRestantes === 1 ? "Falta" : "Faltan"}</span>
+        <span class="contador__num">${diasRestantes}</span>
+        <span class="contador__texto">${diasRestantes === 1 ? "día" : "días"} para cerrar donaciones
+        <small>(${esc(limiteTexto)})</small></span>`;
+    }
+
+    const p = progreso(ITEMS);
+    $("#pct-general").textContent = p.pct + " %";
+    pintarBarra($("#barra-general"), p.pct);
+    $("#nota-general").textContent =
+      `${p.completos} de ${p.total} espacios ya tienen quien los cubra. Los ítems "por cena" cuentan una vez por cada cena.`;
+
+    if (!numeroWA) {
+      const aviso = document.createElement("p");
+      aviso.className = "aviso-config";
+      aviso.textContent = "⚠️ Falta configurar el número de WhatsApp en data.js (numeroWhatsApp).";
+      $(".resumen").appendChild(aviso);
+    }
+  }
+
+  /* ---------- Filtros por categoría ---------- */
+  let filtro = "todo";
+  try { filtro = sessionStorage.getItem("filtro") || "todo"; } catch (e) { /* sin almacenamiento */ }
+  if (filtro !== "todo" && !CATEGORIAS.some((c) => c.id === filtro)) filtro = "todo";
+
+  function pintarFiltros() {
+    const opciones = [{ id: "todo", nombre: "Todo", icono: "✨" }].concat(CATEGORIAS);
+    $("#filtros").innerHTML = opciones.map((c) => {
+      const items = c.id === "todo" ? ITEMS : ITEMS.filter((i) => i.categoria === c.id);
+      const p = progreso(items);
+      const activo = c.id === filtro;
+      return `<button class="filtro${activo ? " filtro--activo" : ""}" role="tab"
+          aria-selected="${activo}" data-filtro="${esc(c.id)}">
+          <span class="filtro__nombre"><span aria-hidden="true">${esc(c.icono)}</span> ${esc(c.nombre)}</span>
+          <span class="filtro__pct">${p.pct} %</span>
+          <span class="filtro__barra"><span style="width:${p.pct}%"></span></span>
+        </button>`;
+    }).join("");
+  }
+  $("#filtros").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-filtro]");
+    if (!b) return;
+    filtro = b.dataset.filtro;
+    try { sessionStorage.setItem("filtro", filtro); } catch (e) { /* nada */ }
+    pintarFiltros();
+    pintarCatalogo();
+    // Centra la pestaña elegida (solo en horizontal) y sube al inicio de la lista
+    const lista = $("#filtros");
+    const activo = lista.querySelector(".filtro--activo");
+    lista.scrollTo({ left: activo.offsetLeft - (lista.clientWidth - activo.offsetWidth) / 2, behavior: "smooth" });
+    const nav = $(".filtros");
+    const destino = $("#catalogo").getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
+    if (window.scrollY > destino) window.scrollTo({ top: destino, behavior: "smooth" });
+  });
+
+  /* ---------- Tarjetas ---------- */
+  function tarjeta(item) {
+    const estado = estadoGeneral(item);
+    const comprometido = estado === "comprometido";
+    const formas = (item.formasDeAyuda || []).filter((f) => FORMAS[f]);
+    const esLogistica = item.categoria === "logistica";
+
+    let cantidad = "";
+    if (definido(item.cantidad) || item.cantidad === "por definir") {
+      const esNumero = typeof item.cantidad === "number";
+      const val = esNumero ? item.cantidad : capitalizar(esc(item.cantidad));
+      cantidad = `<div class="dato"><span class="dato__k">Cantidad${item.tipo === "porCena" ? " por cena" : ""}</span>
+        <span class="dato__v">${val}</span></div>`;
+    }
+    let precio = "";
+    if (typeof item.precioAprox === "number") {
+      precio = `<div class="dato"><span class="dato__k">Precio aproximado</span>
+        <span class="dato__v">${pesos(item.precioAprox)}${item.tipo === "porCena" ? " <small>c/cena</small>" : ""}</span></div>`;
+    }
+
+    let usoEtiqueta = "";
+    if (item.tipo === "porCena") {
+      usoEtiqueta = `<p class="uso uso--cena">🍽️ Se necesita uno para cada cena</p>`;
+    } else if (esLogistica) {
+      usoEtiqueta = `<p class="uso">♻️ Se usa en las 5 cenas</p>`;
+    }
+
+    let listaCenas = "";
+    if (item.tipo === "porCena") {
+      listaCenas = `<ul class="cenas-item" aria-label="Estado por cena">` + cenas.map((c) => {
+        const e = estadoCena(item, c.numero);
+        const fc = fechaCorta(c);
+        const txt = e === "comprometido" ? "✓ cubierta" : e === "parcial" ? "parcial" : "disponible";
+        return `<li class="cenas-item__c cenas-item__c--${e}">
+            <span class="cenas-item__check" aria-hidden="true">${e === "comprometido" ? "✓" : ""}</span>
+            <span class="cenas-item__n">Cena ${c.numero}${fc ? " · " + fc : ""}</span>
+            <span class="cenas-item__e">${txt}</span></li>`;
+      }).join("") + `</ul>`;
+    }
+
+    const chips = formas.map((f) =>
+      `<li class="chip chip--${f}"><span aria-hidden="true">${FORMAS[f].icono}</span> ${FORMAS[f].etiqueta}</li>`).join("");
+
+    let boton;
+    if (comprometido) {
+      boton = `<button class="btn btn--bloque" disabled>¡Ya tiene padrino! 💛</button>`;
+    } else if (cerrado) {
+      boton = `<button class="btn btn--bloque" disabled>Donaciones cerradas</button>`;
+    } else {
+      boton = `<button class="btn btn--ayudar btn--bloque" data-ayudar="${esc(item.id)}">Quiero ayudar</button>`;
+    }
+
+    return `<article class="tarjeta tarjeta--${estado}" id="item-${esc(item.id)}">
+      <div class="tarjeta__media">
+        <span class="tarjeta__icono" aria-hidden="true">${esc(item.icono || "🎄")}</span>
+        ${item.imagen ? `<img src="${esc(item.imagen)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+        <span class="estado estado--${estado}">${ESTADOS[estado].etiqueta}</span>
+        ${comprometido ? `<span class="padrino">¡Ya tiene padrino!</span>` : ""}
+      </div>
+      <div class="tarjeta__cuerpo">
+        <h3 class="tarjeta__nombre">${esc(item.nombre)}</h3>
+        ${item.detalle ? `<p class="tarjeta__detalle">${esc(item.detalle)}</p>` : ""}
+        ${usoEtiqueta}
+        ${cantidad || precio ? `<div class="datos">${cantidad}${precio}</div>` : ""}
+        ${listaCenas}
+        <ul class="chips" aria-label="Formas de ayudar">${chips}</ul>
+        ${boton}
+      </div>
+    </article>`;
+  }
+
+  function pintarCatalogo() {
+    const cats = filtro === "todo" ? CATEGORIAS : CATEGORIAS.filter((c) => c.id === filtro);
+    $("#catalogo").innerHTML = cats.map((c) => {
+      const items = ITEMS.filter((i) => i.categoria === c.id);
+      if (!items.length) return "";
+      const p = progreso(items);
+      return `<section class="categoria" aria-labelledby="cat-${c.id}">
+        <header class="categoria__cab">
+          <h2 id="cat-${c.id}"><span aria-hidden="true">${esc(c.icono)}</span> ${esc(c.nombre)}</h2>
+          <div class="categoria__prog">
+            <div class="barra barra--fina" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+              aria-valuenow="${p.pct}" aria-label="Progreso de ${esc(c.nombre)}">
+              <div class="barra__relleno" style="width:${p.pct}%"></div></div>
+            <span>${p.pct} % · ${p.completos}/${p.total}</span>
+          </div>
+        </header>
+        <div class="rejilla">${items.map(tarjeta).join("")}</div>
+      </section>`;
+    }).join("");
+  }
+
+  /* ---------- Las cenas ---------- */
+  function pintarCenas() {
+    const grupos = new Map();
+    cenas.forEach((c) => {
+      const f = leerFecha(c.fecha);
+      const clave = f ? c.fecha : "zzz";
+      if (!grupos.has(clave)) grupos.set(clave, { f, cenas: [] });
+      grupos.get(clave).cenas.push(c);
+    });
+    const claves = Array.from(grupos.keys()).sort();
+    $("#lista-cenas").innerHTML = claves.map((k) => {
+      const g = grupos.get(k);
+      const titulo = g.f ? `${capitalizar(DIAS[g.f.diaSemana])} ${g.f.d} ${MESES_CORTOS[g.f.m]}` : "Fecha por definir";
+      return `<div class="dia">
+        <div class="dia__fecha">${g.f ? `<span class="dia__num">${g.f.d}</span><span class="dia__mes">${MESES_CORTOS[g.f.m]}</span>` : `<span class="dia__mes">📅</span>`}</div>
+        <div class="dia__info">
+          <h3>${esc(titulo)}</h3>
+          <ul>${g.cenas.map((c) => `<li><strong>Cena ${c.numero}</strong> – ${definido(c.hora) ? esc(c.hora) : "hora por definir"}
+            <span class="dia__parque">📍 ${definido(c.parque) ? esc(c.parque) : "Parque por definir"}</span></li>`).join("")}</ul>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  /* ---------- Pie de página ---------- */
+  function pintarContacto() {
+    const partes = [];
+    if (numeroWA) {
+      const msg = encodeURIComponent(`Hola, tengo una pregunta sobre ${nombreEvento}.`);
+      partes.push(`<a class="btn btn--whatsapp" href="https://wa.me/${numeroWA}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
+    }
+    if (definido(CONFIG.instagram)) {
+      const u = String(CONFIG.instagram).replace(/^@/, "");
+      partes.push(`<a class="btn btn--claro" href="https://instagram.com/${encodeURIComponent(u)}" target="_blank" rel="noopener">📸 @${esc(u)}</a>`);
+    }
+    if (definido(CONFIG.correo)) {
+      partes.push(`<a class="btn btn--claro" href="mailto:${esc(CONFIG.correo)}">✉️ ${esc(CONFIG.correo)}</a>`);
+    }
+    $("#contacto").innerHTML = partes.length ? partes.join("") :
+      `<p>Pronto publicaremos nuestros datos de contacto.</p>`;
+  }
+
+  /* ---------- Mensaje de WhatsApp ---------- */
+  function unirLista(lista) {
+    if (lista.length <= 1) return lista.join("");
+    return lista.slice(0, -1).join(", ") + " y " + lista[lista.length - 1];
+  }
+  function construirMensaje(item, forma, numerosCena) {
+    const verbo = FORMAS[forma].verbo;
+    let que = item.nombre;
+    if (item.detalle && (item.categoria === "regalos" || item.categoria === "ropa")) {
+      que += ` (${item.detalle})`;
+    }
+    let paraCena = "";
+    if (item.tipo === "porCena" && numerosCena.length) {
+      const textos = numerosCena.map((n) => "la " + textoCena(cenas.find((c) => c.numero === n)));
+      paraCena = " para " + unirLista(textos);
+    }
+    // "Lo hago yo" (p. ej. transporte) no es algo que se entregue: se confirma
+    const cierre = forma === "hacer" ? "Lo confirmo" : "Lo entrego";
+    return `Hola, quiero ${verbo} ${que}${paraCena} de ${nombreEvento}. ` +
+      `${cierre} antes del ${limiteTexto}. Mi nombre es: `;
+  }
+  function abrirWhatsApp(mensaje) {
+    if (!numeroWA) console.warn("Falta numeroWhatsApp en data.js: WhatsApp pedirá elegir el contacto.");
+    const url = `https://wa.me/${numeroWA}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, "_blank", "noopener");
+    aviso("Abrimos WhatsApp. Escribe tu nombre al final y envía el mensaje. ¡Gracias! 🎄");
+  }
+
+  let avisoTimer;
+  function aviso(texto) {
+    let t = $(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = texto;
+    t.classList.add("toast--visible");
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(() => t.classList.remove("toast--visible"), 5000);
+  }
+
+  /* ---------- Ventana "Quiero ayudar" ---------- */
+  const dialogo = $("#dialogo");
+  const estadoDialogo = { item: null, forma: null };
+
+  function cenasElegidas() {
+    return Array.from(dialogo.querySelectorAll('input[name="cena"]:checked')).map((i) => +i.value);
+  }
+  function actualizarVistaPrevia() {
+    const { item } = estadoDialogo;
+    const forma = (dialogo.querySelector('input[name="forma"]:checked') || {}).value || estadoDialogo.forma;
+    const elegidas = cenasElegidas();
+    let falta = "";
+    if (!forma) falta = "Elige cómo quieres ayudar.";
+    else if (item.tipo === "porCena" && !elegidas.length) falta = "Elige al menos una cena.";
+    $("#vista-previa").textContent = forma ? construirMensaje(item, forma, elegidas) : "…";
+    $("#btn-enviar").disabled = !!falta;
+    $("#dialogo-aviso").textContent = falta;
+  }
+
+  function abrirDialogo(item) {
+    const formas = (item.formasDeAyuda || []).filter((f) => FORMAS[f]);
+    const porCena = item.tipo === "porCena";
+
+    // Ítem sencillo: una sola forma y no es por cena → directo a WhatsApp
+    if (formas.length <= 1 && !porCena) {
+      abrirWhatsApp(construirMensaje(item, formas[0] || "donar", []));
+      return;
+    }
+
+    estadoDialogo.item = item;
+    estadoDialogo.forma = formas.length === 1 ? formas[0] : null;
+    $("#dialogo-titulo").textContent = item.nombre + (item.detalle && !porCena ? ` · ${item.detalle}` : "");
+
+    $("#grupo-formas").hidden = formas.length <= 1;
+    $("#opciones-formas").innerHTML = formas.map((f) => `
+      <label class="opcion"><input type="radio" name="forma" value="${f}">
+        <span class="opcion__caja"><span aria-hidden="true">${FORMAS[f].icono}</span> ${FORMAS[f].etiqueta}</span></label>`).join("");
+
+    $("#grupo-cenas").hidden = !porCena;
+    $("#opciones-cenas").innerHTML = porCena ? cenas.map((c) => {
+      const e = estadoCena(item, c.numero);
+      const tomada = e === "comprometido";
+      const sub = [fechaCorta(c), definido(c.hora) ? c.hora : ""].filter(Boolean).join(" · ") || "fecha por definir";
+      return `<label class="opcion opcion--cena${tomada ? " opcion--tomada" : ""}">
+        <input type="checkbox" name="cena" value="${c.numero}" ${tomada ? "disabled" : ""}>
+        <span class="opcion__caja">
+          <strong>Cena ${c.numero}</strong>
+          <small>${esc(sub)}</small>
+          <em>${tomada ? "✓ cubierta" : e === "parcial" ? "parcial" : "disponible"}</em>
+        </span></label>`;
+    }).join("") : "";
+
+    actualizarVistaPrevia();
+    if (typeof dialogo.showModal === "function") dialogo.showModal();
+    else dialogo.setAttribute("open", "");
+  }
+
+  dialogo.addEventListener("change", actualizarVistaPrevia);
+  dialogo.addEventListener("click", (ev) => { if (ev.target === dialogo) dialogo.close(); });
+  $("#btn-enviar").addEventListener("click", () => {
+    const { item } = estadoDialogo;
+    const forma = (dialogo.querySelector('input[name="forma"]:checked') || {}).value || estadoDialogo.forma;
+    const elegidas = cenasElegidas();
+    if (!forma || (item.tipo === "porCena" && !elegidas.length)) { actualizarVistaPrevia(); return; }
+    dialogo.close();
+    abrirWhatsApp(construirMensaje(item, forma, elegidas));
+  });
+
+  $("#catalogo").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-ayudar]");
+    if (!b || cerrado) return;
+    const item = ITEMS.find((i) => i.id === b.dataset.ayudar);
+    if (item) abrirDialogo(item);
+  });
+
+  /* ---------- Arranque ---------- */
+  pintarEncabezado();
+  pintarFiltros();
+  pintarCatalogo();
+  pintarCenas();
+  pintarContacto();
+
+  // Para revisar: window.__navidad.construirMensaje(...)
+  window.__navidad = { construirMensaje, ITEMS, cenas, diasRestantes, cerrado };
+})();

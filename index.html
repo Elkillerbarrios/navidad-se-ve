@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Navidad Se Ve en Bucaramanga</title>
+  <meta name="description" content="Hagamos que la Navidad sea diferente para 5 familias. Mira qué necesitamos y elige cómo ayudar: donando, prestando o preparando algo.">
+  <meta name="theme-color" content="#062345">
+  <!-- Vista previa al compartir por WhatsApp -->
+  <meta property="og:title" content="La Navidad Se Ve en Bucaramanga">
+  <meta property="og:description" content="Hagamos que la Navidad sea diferente para 5 familias. Mira qué necesitamos y elige cómo ayudar.">
+  <meta property="og:image" content="https://elkillerbarrios.github.io/navidad-se-ve/assets/logo.png">
+  <meta property="og:url" content="https://elkillerbarrios.github.io/navidad-se-ve/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="nieve" aria-hidden="true"></div>
+    <div class="hero__contenido">
+      <img class="hero__logo" src="assets/logo.png" alt="Se Ve en Bucaramanga" width="600" height="373">
+      <h1 class="hero__titulo" id="nombre-evento">La Navidad Se Ve en Bucaramanga</h1>
+      <p class="hero__frase" id="frase">Hagamos que la Navidad sea diferente para 5 familias</p>
+      <ul class="hero__datos">
+        <li><span aria-hidden="true">📅</span> Cenas: <strong id="fechas-cenas"></strong></li>
+        <li><span aria-hidden="true">📍</span> <strong id="lugar"></strong></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Contador y progreso general -->
+    <section class="panel resumen" aria-labelledby="titulo-progreso">
+      <div class="contador" id="contador" role="status"></div>
+      <h2 class="visually-hidden" id="titulo-progreso">Progreso general</h2>
+      <div class="progreso">
+        <div class="progreso__fila">
+          <span class="progreso__etiqueta">Lo que ya está cubierto</span>
+          <strong class="progreso__pct" id="pct-general">0 %</strong>
+        </div>
+        <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="barra-general">
+          <div class="barra__relleno"></div>
+        </div>
+        <p class="progreso__nota" id="nota-general"></p>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="pasos" aria-label="Cómo ayudar">
+      <div class="paso"><span class="paso__num">1</span><p>Elige algo de la lista</p></div>
+      <div class="paso"><span class="paso__num">2</span><p>Toca <strong>Quiero ayudar</strong></p></div>
+      <div class="paso"><span class="paso__num">3</span><p>Envíanos el WhatsApp y entrégalo a tiempo</p></div>
+    </section>
+
+    <!-- Pestañas de categoría -->
+    <nav class="filtros" aria-label="Categorías">
+      <div class="filtros__lista" id="filtros" role="tablist"></div>
+    </nav>
+
+    <!-- Tarjetas -->
+    <div id="catalogo" class="catalogo"></div>
+
+    <!-- Las cenas -->
+    <section class="panel cenas" id="cenas" aria-labelledby="titulo-cenas">
+      <h2 id="titulo-cenas">🕯️ Las cenas</h2>
+      <p class="cenas__intro">Cada familia tiene su propia cena. Algunos días hay dos cenas seguidas con el mismo juego de mesa.</p>
+      <div id="lista-cenas" class="cenas__lista"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img class="pie__logo" src="assets/logo.png" alt="Se Ve en Bucaramanga" width="600" height="373" loading="lazy">
+    <h2>¿Dudas? Escríbenos</h2>
+    <div class="pie__contacto" id="contacto"></div>
+    <p class="pie__privacidad">🔒 Para cuidar a las familias, en esta página no publicamos nombres, fotos ni direcciones de ellas ni de los niños.</p>
+    <p class="pie__creditos">Hecho con cariño por jóvenes de <strong>Se Ve en Bucaramanga</strong></p>
+  </footer>
+
+  <!-- Ventana para elegir cómo ayudar -->
+  <dialog id="dialogo" class="dialogo" aria-labelledby="dialogo-titulo">
+    <form method="dialog" class="dialogo__caja" id="dialogo-form">
+      <button class="dialogo__cerrar" value="cancelar" aria-label="Cerrar">✕</button>
+      <p class="dialogo__pre">Quiero ayudar con</p>
+      <h2 id="dialogo-titulo" class="dialogo__titulo"></h2>
+      <fieldset id="grupo-formas" class="grupo">
+        <legend>¿Cómo quieres ayudar?</legend>
+        <div id="opciones-formas" class="opciones"></div>
+      </fieldset>
+      <fieldset id="grupo-cenas" class="grupo">
+        <legend>¿Para qué cena(s)?</legend>
+        <p class="grupo__ayuda">Puedes elegir una o varias.</p>
+        <div id="opciones-cenas" class="opciones opciones--cenas"></div>
+      </fieldset>
+      <div class="vista-previa">
+        <p class="vista-previa__titulo">Así se verá tu mensaje:</p>
+        <p id="vista-previa" class="vista-previa__texto"></p>
+      </div>
+      <div class="dialogo__pie">
+        <p id="dialogo-aviso" class="dialogo__aviso" role="alert"></p>
+        <button type="button" id="btn-enviar" class="btn btn--whatsapp btn--bloque">
+          <span aria-hidden="true">💬</span> Abrir WhatsApp
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">Para ver la lista necesitas activar JavaScript en tu navegador.</p></noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
