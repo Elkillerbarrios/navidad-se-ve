@@ -135,15 +135,11 @@ const ITEMS = [
     estado: "disponible", imagen: "assets/img/transporte.jpg", icono: "🚚" },
 
   /* ---------- LOGÍSTICA · una por cena ---------- */
-  { id: "platos", categoria: "logistica", nombre: "Juego de platos plásticos", cantidad: 1,
-    tipo: "porCena", precioAprox: 15000, formasDeAyuda: ["donar"],
+  { id: "platos-servilletas", categoria: "logistica",
+    nombre: "Paquete de Platos y Servilletas Desechables con Diseños Navideños 200 Piezas",
+    cantidad: 1, tipo: "porCena", precioAprox: 23000, formasDeAyuda: ["donar"],
     estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
-    imagen: "assets/img/platos.jpg", icono: "🍽️" },
-
-  { id: "servilletas", categoria: "logistica", nombre: "Servilletas decoradas", cantidad: 1,
-    tipo: "porCena", precioAprox: 8000, formasDeAyuda: ["donar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
-    imagen: "assets/img/servilletas.jpg", icono: "🧻" },
+    imagen: "assets/img/platos-servilletas.jpg", icono: "🍽️" },
 
   { id: "flores", categoria: "logistica", nombre: "Flores (arreglo pequeño)", cantidad: 1,
     tipo: "porCena", precioAprox: 25000, formasDeAyuda: ["donar"],

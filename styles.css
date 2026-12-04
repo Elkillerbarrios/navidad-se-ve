@@ -423,3 +423,7 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
 .dia--proximas .dia__fecha { background: var(--tinta-suave); border-top-color: var(--dorado); font-size: 1.4rem; }
 .dia__nota { margin: 6px 0 0; font-size: .92rem; color: var(--tinta-suave); }
 .dia--proximas .dia__mes { font-size: 1.6rem; }
+
+/* Fotos de producto: se ven completas, sin recortar */
+.tarjeta__media img { object-fit: contain; background: var(--blanco); padding: 6px; }
+.tarjeta__media:has(img) { height: 170px; background: var(--blanco); }
