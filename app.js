@@ -60,7 +60,11 @@
   const numeroWA = definido(CONFIG.numeroWhatsApp) ? String(CONFIG.numeroWhatsApp).replace(/\D/g, "") : "";
 
   /* ---------- Cenas ---------- */
-  const cenas = CENAS.slice().sort((x, y) => x.numero - y.numero);
+  // Solo las cenas abiertas reciben donaciones; las demás salen en "Próximas cenas"
+  const todasLasCenas = CENAS.slice().sort((x, y) => x.numero - y.numero);
+  const cenas = todasLasCenas.filter((c) => c.abierta !== false);
+  const proximas = todasLasCenas.filter((c) => c.abierta === false);
+  const unaSolaCena = cenas.length === 1;
 
   function fechaCorta(cena) {
     const f = leerFecha(cena.fecha);
@@ -200,9 +204,11 @@
 
     let usoEtiqueta = "";
     if (item.tipo === "porCena") {
-      usoEtiqueta = `<p class="uso uso--cena">🍽️ Se necesita uno para cada cena</p>`;
+      usoEtiqueta = unaSolaCena
+        ? `<p class="uso uso--cena">🍽️ Para la Cena ${cenas[0].numero}</p>`
+        : `<p class="uso uso--cena">🍽️ Se necesita uno para cada cena</p>`;
     } else if (esLogistica) {
-      usoEtiqueta = `<p class="uso">♻️ Se usa en las 5 cenas</p>`;
+      usoEtiqueta = `<p class="uso">♻️ Se usa en todas las cenas</p>`;
     }
 
     let listaCenas = "";
@@ -280,6 +286,15 @@
       grupos.get(clave).cenas.push(c);
     });
     const claves = Array.from(grupos.keys()).sort();
+    const bloqueProximas = proximas.length ? `<div class="dia dia--proximas">
+        <div class="dia__fecha"><span class="dia__mes" aria-hidden="true">🔒</span></div>
+        <div class="dia__info">
+          <h3>Próximas cenas</h3>
+          <p class="dia__nota">${proximas.length === 1 ? "La Cena" : "Las Cenas"} ${unirLista(proximas.map((c) => String(c.numero)))}
+            se abren cuando completemos las donaciones de ${cenas.length === 1 ? "la Cena " + cenas[0].numero : "las cenas actuales"}.
+            ¡Pronto les contamos fechas y parques!</p>
+        </div>
+      </div>` : "";
     $("#lista-cenas").innerHTML = claves.map((k) => {
       const g = grupos.get(k);
       const titulo = g.f ? `${capitalizar(DIAS[g.f.diaSemana])} ${g.f.d} ${MESES_CORTOS[g.f.m]}` : "Fecha por definir";
@@ -291,7 +306,7 @@
             <span class="dia__parque">📍 ${definido(c.parque) ? esc(c.parque) : "Parque por definir"}</span></li>`).join("")}</ul>
         </div>
       </div>`;
-    }).join("");
+    }).join("") + bloqueProximas;
   }
 
   /* ---------- Pie de página ---------- */
@@ -354,7 +369,11 @@
   const dialogo = $("#dialogo");
   const estadoDialogo = { item: null, forma: null };
 
+  /** Con una sola cena abierta no se pregunta: se usa esa cena */
+  const cenaUnica = () => (unaSolaCena ? [cenas[0].numero] : []);
+
   function cenasElegidas() {
+    if (estadoDialogo.item && estadoDialogo.item.tipo === "porCena" && unaSolaCena) return cenaUnica();
     return Array.from(dialogo.querySelectorAll('input[name="cena"]:checked')).map((i) => +i.value);
   }
   function actualizarVistaPrevia() {
@@ -372,10 +391,11 @@
   function abrirDialogo(item) {
     const formas = (item.formasDeAyuda || []).filter((f) => FORMAS[f]);
     const porCena = item.tipo === "porCena";
+    const preguntarCena = porCena && !unaSolaCena;
 
-    // Ítem sencillo: una sola forma y no es por cena → directo a WhatsApp
-    if (formas.length <= 1 && !porCena) {
-      abrirWhatsApp(construirMensaje(item, formas[0] || "donar", []));
+    // Ítem sencillo: una sola forma y no hay que elegir cena → directo a WhatsApp
+    if (formas.length <= 1 && !preguntarCena) {
+      abrirWhatsApp(construirMensaje(item, formas[0] || "donar", porCena ? cenaUnica() : []));
       return;
     }
 
@@ -388,8 +408,8 @@
       <label class="opcion"><input type="radio" name="forma" value="${f}">
         <span class="opcion__caja"><span aria-hidden="true">${FORMAS[f].icono}</span> ${FORMAS[f].etiqueta}</span></label>`).join("");
 
-    $("#grupo-cenas").hidden = !porCena;
-    $("#opciones-cenas").innerHTML = porCena ? cenas.map((c) => {
+    $("#grupo-cenas").hidden = !preguntarCena;
+    $("#opciones-cenas").innerHTML = preguntarCena ? cenas.map((c) => {
       const e = estadoCena(item, c.numero);
       const tomada = e === "comprometido";
       const sub = [fechaCorta(c), definido(c.hora) ? c.hora : ""].filter(Boolean).join(" · ") || "fecha por definir";

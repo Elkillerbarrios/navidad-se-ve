@@ -76,6 +76,15 @@ En el bloque `CENAS`:
 - Si dos cenas tienen la misma fecha, aparecen juntas en la sección **Las cenas**.
 - Lo que siga en `"POR DEFINIR"` aparece como "por definir".
 
+### Abrir una cena para donaciones
+
+Cada cena tiene `abierta: true` o `abierta: false`:
+
+- `true`: la cena recibe donaciones, aparece en las tarjetas y cuenta en el progreso.
+- `false`: aparece en **Próximas cenas** con un candado y todavía no se puede elegir.
+
+Para abrir la siguiente cena, llena su fecha, hora y parque y cambia `abierta: false` por `abierta: true`. Si solo hay una cena abierta, la página no pregunta "¿Para qué cena?": usa esa cena directamente.
+
 ---
 
 ## 4. Cambiar ítems, cantidades y precios

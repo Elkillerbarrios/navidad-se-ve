@@ -25,7 +25,7 @@ const CONFIG = {
   frase: "5 familias, 5 cenas",
 
   // Texto que se muestra en el encabezado
-  fechasCenas: "11 al 15 de diciembre de 2026",
+  fechasCenas: "Cena 1 · viernes 11 de diciembre, 7:00 p. m.",
 
   // Último día para recibir donaciones, en formato AAAA-MM-DD.
   // Al terminar ese día, los botones "Quiero ayudar" se desactivan solos.
@@ -49,15 +49,18 @@ const CONFIG = {
    • fecha: formato AAAA-MM-DD, por ejemplo "2026-12-11".
    • hora:  como quieras que se lea, por ejemplo "6:00 p. m."
    • parque: nombre del parque, por ejemplo "Parque San Pío".
+   • abierta: true  → la cena recibe donaciones (sale en tarjetas y progreso).
+              false → aparece en "Próximas cenas" y aún no se puede elegir.
+     Para abrir la siguiente cena, cambia su false por true.
    Puede haber hasta 2 cenas el mismo día (usan el mismo juego de mesa).
    Las cenas del mismo día se agrupan solas en la sección "Las cenas".
    -------------------------------------------------------------------------- */
 const CENAS = [
-  { numero: 1, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
-  { numero: 2, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
-  { numero: 3, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
-  { numero: 4, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" },
-  { numero: 5, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR" }
+  { numero: 1, fecha: "2026-12-11", hora: "7:00 p. m.", parque: "POR DEFINIR", abierta: true },
+  { numero: 2, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
+  { numero: 3, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
+  { numero: 4, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
+  { numero: 5, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false }
 ];
 
 
