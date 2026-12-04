@@ -39,8 +39,8 @@ Al inicio de `data.js`, en el bloque `CONFIG`:
 
 ```js
 nombreEvento: "POR DEFINIR",               // ej. "Noche de Navidad Se Ve"
-fechasCenas: "11 al 15 de diciembre de 2026",
-fechaLimiteDonaciones: "2026-12-05",       // AAAA-MM-DD
+fechasCenas: "Cena 1 · viernes 11 de diciembre, 7:00 p. m.",
+fechaLimiteDonaciones: "2026-12-10",       // AAAA-MM-DD
 lugar: "Parques de Bucaramanga",
 numeroWhatsApp: "POR DEFINIR",             // ej. "573001234567"
 instagram: "",                             // ej. "seveenbucaramanga"

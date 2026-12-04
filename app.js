@@ -346,7 +346,7 @@
     // "Lo hago yo" (p. ej. transporte) no es algo que se entregue: se confirma
     const cierre = forma === "hacer" ? "Lo confirmo" : "Lo entrego";
     return `Hola, quiero ${verbo} ${que}${paraCena} de ${nombreEvento}. ` +
-      `${cierre} antes del ${limiteTexto}. Mi nombre es: `;
+      `${cierre} a más tardar el ${limiteTexto}. Mi nombre es: `;
   }
   function abrirWhatsApp(mensaje) {
     if (!numeroWA) console.warn("Falta numeroWhatsApp en data.js: WhatsApp pedirá elegir el contacto.");

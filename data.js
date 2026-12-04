@@ -29,7 +29,7 @@ const CONFIG = {
 
   // Último día para recibir donaciones, en formato AAAA-MM-DD.
   // Al terminar ese día, los botones "Quiero ayudar" se desactivan solos.
-  fechaLimiteDonaciones: "2026-12-05",
+  fechaLimiteDonaciones: "2026-12-10",
 
   lugar: "Parques de Bucaramanga",
 
