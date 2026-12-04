@@ -137,8 +137,9 @@ const ITEMS = [
   /* ---------- LOGÍSTICA · una por cena ---------- */
   { id: "platos-servilletas", categoria: "logistica",
     nombre: "Paquete de Platos y Servilletas Desechables con Diseños Navideños 200 Piezas",
-    cantidad: 1, tipo: "porCena", precioAprox: 23000, formasDeAyuda: ["donar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    // Un solo paquete alcanza para las 5 cenas
+    cantidad: 1, tipo: "reutilizable", precioAprox: 94000, formasDeAyuda: ["donar"],
+    estado: "disponible",
     imagen: "assets/img/platos-servilletas.jpg", icono: "🍽️" },
 
   { id: "flores", categoria: "logistica", nombre: "Flores (arreglo pequeño)", cantidad: 1,
