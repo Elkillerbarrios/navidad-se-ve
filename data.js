@@ -119,7 +119,7 @@ const ITEMS = [
 
   { id: "camino-mesa", categoria: "logistica", nombre: "Camino de mesa rojo", cantidad: 1,
     tipo: "reutilizable", precioAprox: 25000, formasDeAyuda: ["donar", "prestar"],
-    estado: "disponible", imagen: "assets/img/camino-mesa.jpg", icono: "🎀" },
+    estado: "comprometido", imagen: "assets/img/camino-mesa.jpg", icono: "🎀" },
 
   { id: "candelabro", categoria: "logistica", nombre: "Candelabro", cantidad: 1,
     tipo: "reutilizable", precioAprox: 40000, formasDeAyuda: ["donar", "prestar"],
@@ -153,27 +153,27 @@ const ITEMS = [
   /* ---------- COMIDA · una por cena ---------- */
   { id: "natilla", categoria: "comida", nombre: "Natilla", cantidad: "por definir",
     tipo: "porCena", precioAprox: 30000, formasDeAyuda: ["donar", "preparar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    estado: { 1: "comprometido", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/natilla.jpg", icono: "🍮" },
 
   { id: "bunuelos", categoria: "comida", nombre: "Buñuelos", cantidad: "por definir",
     tipo: "porCena", precioAprox: 25000, formasDeAyuda: ["donar", "preparar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    estado: { 1: "comprometido", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/bunuelos.jpg", icono: "🧆" },
 
   { id: "pure", categoria: "comida", nombre: "Puré de papa", cantidad: "por definir",
     tipo: "porCena", precioAprox: 20000, formasDeAyuda: ["donar", "preparar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    estado: { 1: "comprometido", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/pure.jpg", icono: "🥔" },
 
   { id: "ensalada", categoria: "comida", nombre: "Ensalada agridulce", cantidad: "por definir",
     tipo: "porCena", precioAprox: 20000, formasDeAyuda: ["donar", "preparar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    estado: { 1: "comprometido", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/ensalada.jpg", icono: "🥗" },
 
   { id: "rollo-carne", categoria: "comida", nombre: "Rollo de carne", cantidad: "por definir",
     tipo: "porCena", precioAprox: 60000, formasDeAyuda: ["donar", "preparar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    estado: { 1: "comprometido", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/rollo-carne.jpg", icono: "🍖" },
 
   /* ---------- BEBIDAS · una por cena ---------- */
