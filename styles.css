@@ -430,3 +430,33 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
 /* Fotos de comida y bebida: llenan el recuadro */
 .tarjeta--cat-comida .tarjeta__media img, .tarjeta--cat-bebidas .tarjeta__media img { object-fit: cover; padding: 0; }
 .tarjeta__media:has(img) .tarjeta__icono { display: none; }
+
+/* ---------- Regalos y ropa: tarjeta ordenada ---------- */
+.persona__etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.persona__cod, .persona__fam {
+  padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800;
+}
+.persona__cod { background: var(--azul); color: var(--blanco); letter-spacing: .04em; }
+.persona__fam { background: var(--verde-claro); color: var(--verde); }
+
+.deseo {
+  position: relative; padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(135deg, #fff6e0, var(--dorado-suave));
+  border: 1.5px dashed var(--dorado);
+}
+.deseo__k { display: block; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #8a6a12; }
+.deseo__v { margin: 4px 0 0; font-family: var(--fuente-titulo); font-size: 1.3rem; line-height: 1.2; color: var(--rojo-osc); }
+
+.tallas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.talla {
+  display: grid; justify-items: center; gap: 2px; padding: 10px 6px;
+  border-radius: 14px; background: var(--crema); border: 1px solid var(--borde); text-align: center;
+}
+.talla__i { font-size: 1.5rem; line-height: 1; }
+.talla__k { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-suave); }
+.talla__v { font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.6rem; line-height: 1; color: var(--azul); }
+.tarjeta__quien { margin-right: .12em; }
+
+/* Por defecto la foto llena el recuadro; con imagenCompleta: true (en data.js) se ve entera */
+.tarjeta__media img { object-fit: cover; padding: 0; }
+.tarjeta__media img.img--completa { object-fit: contain; padding: 6px; }

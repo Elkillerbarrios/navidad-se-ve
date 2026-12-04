@@ -132,7 +132,7 @@ const ITEMS = [
   { id: "transporte", categoria: "logistica", nombre: "Transporte de mesas y sillas entre parques",
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["prestar", "hacer"],
     detalle: "Un carro o camioneta para llevar el juego de mesa de un parque a otro.",
-    estado: "disponible", imagen: "assets/img/transporte.jpg", icono: "🚚" },
+    estado: "disponible", imagenCompleta: true, imagen: "assets/img/transporte.jpg", icono: "🚚" },
 
   /* ---------- LOGÍSTICA · una por cena ---------- */
   { id: "platos-servilletas", categoria: "logistica",
@@ -140,7 +140,7 @@ const ITEMS = [
     // Un solo paquete alcanza para las 5 cenas
     cantidad: 1, tipo: "reutilizable", precioAprox: 94000, formasDeAyuda: ["donar"],
     estado: "disponible",
-    imagen: "assets/img/platos-servilletas.jpg", icono: "🍽️" },
+    imagenCompleta: true, imagen: "assets/img/platos-servilletas.jpg", icono: "🍽️" },
 
   { id: "flores", categoria: "logistica", nombre: "Flores (arreglo pequeño)", cantidad: 1,
     tipo: "porCena", precioAprox: 25000, formasDeAyuda: ["donar"],
@@ -180,33 +180,54 @@ const ITEMS = [
     estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/kola-hipinto.jpg", icono: "🥤" },
 
-  /* ---------- REGALOS DE NAVIDAD · EJEMPLOS, reemplázalos ----------
-     nombre: solo un código (R-01, R-02...). detalle: "Niño/Niña · edad · regalo".
-     ¡Nunca el nombre del niño o la niña! */
-  { id: "regalo-r01", categoria: "regalos", nombre: "Regalo R-01", detalle: "Niña · 7 años · Muñeca",
-    cantidad: 1, tipo: "reutilizable", precioAprox: 50000, formasDeAyuda: ["apadrinar"],
+  /* ---------- REGALOS DE NAVIDAD · Familia 1 (Cena 1) ----------
+     ¡Nunca el nombre del niño o la niña! Solo código, persona y edad.
+     • nombre:  código del regalo (R-01, R-02...)
+     • familia: número de la familia
+     • persona: "Niño", "Niña", "Mamá" o "Papá"
+     • edad:    años (puedes quitarla en los adultos)
+     • regalo:  lo que le gustaría recibir */
+  { id: "regalo-r01", categoria: "regalos", nombre: "R-01",
+    familia: 1, persona: "Niño", edad: 12, regalo: "Un regalo a su gusto (que no sea un carro)",
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
     estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🎁" },
 
-  { id: "regalo-r02", categoria: "regalos", nombre: "Regalo R-02", detalle: "Niño · 5 años · Carro a control remoto",
-    cantidad: 1, tipo: "reutilizable", precioAprox: 60000, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🎁" },
+  { id: "regalo-r02", categoria: "regalos", nombre: "R-02",
+    familia: 1, persona: "Niña", edad: 10, regalo: "Computadora de juguete",
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "💻" },
 
-  { id: "regalo-r03", categoria: "regalos", nombre: "Regalo R-03", detalle: "Niña · 10 años · Kit de pintura",
-    cantidad: 1, tipo: "reutilizable", precioAprox: 40000, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🎁" },
+  { id: "regalo-r03", categoria: "regalos", nombre: "R-03",
+    familia: 1, persona: "Niño", edad: 8, regalo: "Muñeco robot",
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🤖" },
 
-  /* ---------- ROPA · EJEMPLOS, reemplázalos ----------
-     Un paquete por persona: camisa + pantalón (+ zapatos opcional).
-     nombre: solo un código (P-01...). detalle: tipo de persona y tallas. */
-  { id: "ropa-p01", categoria: "ropa", nombre: "Paquete P-01", detalle: "Adulto · Camisa M, Pantalón 32, Zapatos 40",
-    cantidad: 1, tipo: "reutilizable", precioAprox: 120000, formasDeAyuda: ["apadrinar"],
+  /* ---------- ROPA · Familia 1 (Cena 1) ----------
+     Un paquete por persona. Mismos campos que los regalos, pero en vez de
+     "regalo" lleva "tallas": { camisa: "M", pantalon: "30", zapatos: "38" }
+     (zapatos es opcional: si no se necesitan, no lo escribas). */
+  { id: "ropa-p01", categoria: "ropa", nombre: "P-01",
+    familia: 1, persona: "Niño", edad: 12, tallas: { camisa: "16", pantalon: "16" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
     estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" },
 
-  { id: "ropa-p02", categoria: "ropa", nombre: "Paquete P-02", detalle: "Adulta · Blusa S, Pantalón 8",
-    cantidad: 1, tipo: "reutilizable", precioAprox: 100000, formasDeAyuda: ["apadrinar"],
+  { id: "ropa-p02", categoria: "ropa", nombre: "P-02",
+    familia: 1, persona: "Niña", edad: 10, tallas: { camisa: "12", pantalon: "12" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
     estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
 
-  { id: "ropa-p03", categoria: "ropa", nombre: "Paquete P-03", detalle: "Niño · 8 años · Camisa talla 8, Pantalón talla 8, Zapatos 30",
-    cantidad: 1, tipo: "reutilizable", precioAprox: 90000, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" }
+  { id: "ropa-p03", categoria: "ropa", nombre: "P-03",
+    familia: 1, persona: "Niño", edad: 8, tallas: { camisa: "10", pantalon: "10" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" },
+
+  { id: "ropa-p04", categoria: "ropa", nombre: "P-04",
+    familia: 1, persona: "Mamá", tallas: { camisa: "M", pantalon: "30" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+
+  { id: "ropa-p05", categoria: "ropa", nombre: "P-05",
+    familia: 1, persona: "Papá", tallas: { camisa: "L", pantalon: "34" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👔" }
 ];

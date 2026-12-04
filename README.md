@@ -114,7 +114,7 @@ Cada ítem del bloque `ITEMS` se ve así:
 
 - **Agregar un ítem:** copia un ítem completo (desde `{` hasta `},`), pégalo debajo y cambia el `id` y los datos.
 - **Quitar un ítem:** borra el bloque completo desde `{` hasta `},`.
-- **Regalos y ropa:** reemplaza los 3 ejemplos. En `nombre` va solo el código (`"Regalo R-04"`, `"Paquete P-04"`) y en `detalle` los datos generales (`"Niño · 9 años · Balón"`, `"Adulto · Camisa L, Pantalón 34, Zapatos 41"`).
+- **Regalos y ropa:** cada uno lleva un código (`nombre: "R-04"` o `"P-06"`), `familia`, `persona` (`"Niño"`, `"Niña"`, `"Mamá"` o `"Papá"`) y `edad`. Los regalos llevan `regalo: "Balón"`; la ropa lleva `tallas: { camisa: "M", pantalon: "30", zapatos: "38" }` (zapatos es opcional). La página arma sola el título ("Para un niño de 9 años"), las etiquetas y el mensaje de WhatsApp. Copia uno de los que ya están y cambia los datos.
 
 ---
 

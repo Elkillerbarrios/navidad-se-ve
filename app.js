@@ -182,15 +182,57 @@
     if (window.scrollY > destino) window.scrollTo({ top: destino, behavior: "smooth" });
   });
 
+  /* ---------- Regalos y ropa: para quién es ---------- */
+  const ARTICULO = { "niño": "un niño", "niña": "una niña", "mamá": "la mamá", "papá": "el papá" };
+  const TALLAS = [
+    { k: "camisa", nombre: "Camisa", icono: "👕" },
+    { k: "pantalon", nombre: "Pantalón", icono: "👖" },
+    { k: "zapatos", nombre: "Zapatos", icono: "👟" }
+  ];
+  const minuscula = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  /** Emoji de niño o niña que va al lado de la camisa o del regalo */
+  const EMOJI_PERSONA = { "niño": "👦🏽", "niña": "👧🏼" };   // niño: color piel y pelo negro · niña: piel clara y pelo mono
+  const emojiPersona = (item) => EMOJI_PERSONA[String(item.persona || "").trim().toLowerCase()] || "";
+
+  /** "un niño de 12 años", "la mamá" */
+  function paraQuien(item) {
+    const p = String(item.persona || "").trim();
+    const base = ARTICULO[p.toLowerCase()] || p;
+    return item.edad ? `${base} de ${item.edad} años` : base;
+  }
+  function tallasTexto(item) {
+    return TALLAS.filter((t) => item.tallas && definido(item.tallas[t.k]))
+      .map((t) => `${minuscula(t.nombre)} talla ${item.tallas[t.k]}`).join(", ");
+  }
+  function bloquePersona(item) {
+    const etiquetas = `<div class="persona__etiquetas">
+        <span class="persona__cod">${esc(item.nombre)}</span>
+        ${item.familia ? `<span class="persona__fam">🏠 Familia ${esc(item.familia)}</span>` : ""}
+      </div>`;
+    let cuerpo = "";
+    if (item.regalo) {
+      cuerpo = `<div class="deseo">
+          <span class="deseo__k">🎁 Le gustaría recibir</span>
+          <p class="deseo__v">${esc(item.regalo)}</p>
+        </div>`;
+    } else if (item.tallas) {
+      cuerpo = `<ul class="tallas" aria-label="Tallas">` + TALLAS.filter((t) => definido(item.tallas[t.k])).map((t) =>
+        `<li class="talla"><span class="talla__i" aria-hidden="true">${t.icono}</span>
+          <span class="talla__k">${t.nombre}</span><strong class="talla__v">${esc(item.tallas[t.k])}</strong></li>`).join("") + `</ul>`;
+    }
+    return etiquetas + cuerpo;
+  }
+
   /* ---------- Tarjetas ---------- */
   function tarjeta(item) {
+    const esPersona = !!item.persona;
     const estado = estadoGeneral(item);
     const comprometido = estado === "comprometido";
     const formas = (item.formasDeAyuda || []).filter((f) => FORMAS[f]);
     const esLogistica = item.categoria === "logistica";
 
     let cantidad = "";
-    if (definido(item.cantidad) || item.cantidad === "por definir") {
+    if (!esPersona && (definido(item.cantidad) || item.cantidad === "por definir")) {
       const esNumero = typeof item.cantidad === "number";
       const val = esNumero ? item.cantidad : capitalizar(esc(item.cantidad));
       cantidad = `<div class="dato"><span class="dato__k">Cantidad${item.tipo === "porCena" ? " por cena" : ""}</span>
@@ -238,14 +280,15 @@
 
     return `<article class="tarjeta tarjeta--${estado} tarjeta--cat-${esc(item.categoria)}" id="item-${esc(item.id)}">
       <div class="tarjeta__media">
-        <span class="tarjeta__icono" aria-hidden="true">${esc(item.icono || "🎄")}</span>
-        ${item.imagen ? `<img src="${esc(item.imagen)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+        <span class="tarjeta__icono" aria-hidden="true">${emojiPersona(item) ? `<span class="tarjeta__quien">${emojiPersona(item)}</span>` : ""}${esc(item.icono || "🎄")}</span>
+        ${item.imagen ? `<img src="${esc(item.imagen)}" alt=""${item.imagenCompleta ? ' class="img--completa"' : ""} loading="lazy" onerror="this.remove()">` : ""}
         <span class="estado estado--${estado}">${ESTADOS[estado].etiqueta}</span>
         ${comprometido ? `<span class="padrino">¡Ya tiene padrino!</span>` : ""}
       </div>
       <div class="tarjeta__cuerpo">
-        <h3 class="tarjeta__nombre">${esc(item.nombre)}</h3>
-        ${item.detalle ? `<p class="tarjeta__detalle">${esc(item.detalle)}</p>` : ""}
+        <h3 class="tarjeta__nombre">${esPersona ? esc(capitalizar("para " + paraQuien(item))) : esc(item.nombre)}</h3>
+        ${esPersona ? bloquePersona(item) : ""}
+        ${!esPersona && item.detalle ? `<p class="tarjeta__detalle">${esc(item.detalle)}</p>` : ""}
         ${usoEtiqueta}
         ${cantidad || precio ? `<div class="datos">${cantidad}${precio}</div>` : ""}
         ${listaCenas}
@@ -334,6 +377,21 @@
   }
   function construirMensaje(item, forma, numerosCena) {
     const verbo = FORMAS[forma].verbo;
+    // "Lo hago yo" (p. ej. transporte) no es algo que se entregue: se confirma
+    const cierre = forma === "hacer" ? "Lo confirmo" : "Lo entrego";
+    const final = `${cierre} a más tardar el ${limiteTexto}. Mi nombre es: `;
+
+    // Regalos y ropa: primero el evento y luego el detalle, para que se lea natural
+    if (item.persona && (item.regalo || item.tallas)) {
+      const fam = item.familia ? ` (Familia ${item.familia})` : "";
+      const cuerpo = item.regalo
+        // "el regalo R-02 de … (Familia 1): computadora de juguete para una niña de 10 años"
+        ? `el regalo ${item.nombre} de ${nombreEvento}${fam}: ${minuscula(item.regalo)} para ${paraQuien(item)}`
+        // "el paquete de ropa P-04 de … (Familia 1) para la mamá: camisa talla M, pantalón talla 30"
+        : `el paquete de ropa ${item.nombre} de ${nombreEvento}${fam} para ${paraQuien(item)}: ${tallasTexto(item)}`;
+      return `Hola, quiero ${verbo} ${cuerpo}. ${final}`;
+    }
+
     let que = item.nombre;
     if (item.detalle && (item.categoria === "regalos" || item.categoria === "ropa")) {
       que += ` (${item.detalle})`;
@@ -343,10 +401,7 @@
       const textos = numerosCena.map((n) => "la " + textoCena(cenas.find((c) => c.numero === n)));
       paraCena = " para " + unirLista(textos);
     }
-    // "Lo hago yo" (p. ej. transporte) no es algo que se entregue: se confirma
-    const cierre = forma === "hacer" ? "Lo confirmo" : "Lo entrego";
-    return `Hola, quiero ${verbo} ${que}${paraCena} de ${nombreEvento}. ` +
-      `${cierre} a más tardar el ${limiteTexto}. Mi nombre es: `;
+    return `Hola, quiero ${verbo} ${que}${paraCena} de ${nombreEvento}. ${final}`;
   }
   function abrirWhatsApp(mensaje) {
     if (!numeroWA) console.warn("Falta numeroWhatsApp en data.js: WhatsApp pedirá elegir el contacto.");
