@@ -174,21 +174,11 @@ const ITEMS = [
     imagen: "assets/img/rollo-carne.jpg", icono: "🍖" },
 
   /* ---------- BEBIDAS · una por cena ---------- */
-  { id: "kola-hipinto", categoria: "bebidas", nombre: "Kola Hipinto",
-    detalle: "La gaseosa típica de Santander.", cantidad: 1,
-    tipo: "porCena", precioAprox: 8000, formasDeAyuda: ["donar"],
+  { id: "kola-hipinto", categoria: "bebidas", nombre: "Kola Hipinto con hielo y limón",
+    detalle: "La gaseosa típica de Santander, con su hielo y sus limones.", cantidad: 1,
+    tipo: "porCena", precioAprox: 17000, formasDeAyuda: ["donar"],
     estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/kola-hipinto.jpg", icono: "🥤" },
-
-  { id: "hielo", categoria: "bebidas", nombre: "Hielo", cantidad: 1,
-    tipo: "porCena", precioAprox: 5000, formasDeAyuda: ["donar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
-    imagen: "assets/img/hielo.jpg", icono: "🧊" },
-
-  { id: "limon", categoria: "bebidas", nombre: "Limón", cantidad: 1,
-    tipo: "porCena", precioAprox: 4000, formasDeAyuda: ["donar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
-    imagen: "assets/img/limon.jpg", icono: "🍋" },
 
   /* ---------- REGALOS DE NAVIDAD · EJEMPLOS, reemplázalos ----------
      nombre: solo un código (R-01, R-02...). detalle: "Niño/Niña · edad · regalo".

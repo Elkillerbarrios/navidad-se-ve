@@ -236,7 +236,7 @@
       boton = `<button class="btn btn--ayudar btn--bloque" data-ayudar="${esc(item.id)}">Quiero ayudar</button>`;
     }
 
-    return `<article class="tarjeta tarjeta--${estado}" id="item-${esc(item.id)}">
+    return `<article class="tarjeta tarjeta--${estado} tarjeta--cat-${esc(item.categoria)}" id="item-${esc(item.id)}">
       <div class="tarjeta__media">
         <span class="tarjeta__icono" aria-hidden="true">${esc(item.icono || "🎄")}</span>
         ${item.imagen ? `<img src="${esc(item.imagen)}" alt="" loading="lazy" onerror="this.remove()">` : ""}

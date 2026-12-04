@@ -427,3 +427,6 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
 /* Fotos de producto: se ven completas, sin recortar */
 .tarjeta__media img { object-fit: contain; background: var(--blanco); padding: 6px; }
 .tarjeta__media:has(img) { height: 170px; background: var(--blanco); }
+/* Fotos de comida y bebida: llenan el recuadro */
+.tarjeta--cat-comida .tarjeta__media img, .tarjeta--cat-bebidas .tarjeta__media img { object-fit: cover; padding: 0; }
+.tarjeta__media:has(img) .tarjeta__icono { display: none; }
