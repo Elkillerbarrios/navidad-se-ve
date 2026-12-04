@@ -31,7 +31,7 @@ const CONFIG = {
   // Al terminar ese día, los botones "Quiero ayudar" se desactivan solos.
   fechaLimiteDonaciones: "2026-12-10",
 
-  lugar: "Parques de Bucaramanga",
+  lugar: "Parque San Pío, Bucaramanga",
 
   // Número de WhatsApp que recibe los mensajes: código de país + número,
   // SOLO dígitos, sin +, espacios ni guiones. Ejemplo: "573001234567"
@@ -56,7 +56,7 @@ const CONFIG = {
    Las cenas del mismo día se agrupan solas en la sección "Las cenas".
    -------------------------------------------------------------------------- */
 const CENAS = [
-  { numero: 1, fecha: "2026-12-11", hora: "7:00 p. m.", parque: "POR DEFINIR", abierta: true },
+  { numero: 1, fecha: "2026-12-11", hora: "7:00 p. m.", parque: "Parque San Pío", abierta: true },
   { numero: 2, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
   { numero: 3, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
   { numero: 4, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
