@@ -48,7 +48,7 @@ correo: ""
 ```
 
 - Mientras `nombreEvento` diga `"POR DEFINIR"`, la página muestra "La Navidad Se Ve en Bucaramanga".
-- El contador ("Faltan X días…") se calcula solo con `fechaLimiteDonaciones`. Al terminar ese día, la página dice **"Donaciones cerradas, ¡gracias!"** y los botones se desactivan.
+- El reloj de cuenta regresiva (días, horas, minutos y segundos) se calcula solo con `fechaLimiteDonaciones` y llega a cero a las 11:59 p. m. de ese día. Al terminar ese día, la página dice **"Donaciones cerradas, ¡gracias!"** y los botones se desactivan.
 
 ### Cambiar el número de WhatsApp
 
@@ -183,7 +183,7 @@ Nombres que ya espera la página: `mesa.jpg`, `silla.jpg`, `mantel.jpg`, `camino
 
   y entra a <http://localhost:8000>.
 
-**Probar el contador con otra fecha:** agrega `?simularFecha=AAAA-MM-DD` al final de la dirección. Ejemplo: `http://localhost:8000/?simularFecha=2026-12-06` muestra "Donaciones cerradas".
+**Probar el contador con otra fecha:** agrega `?simularFecha=AAAA-MM-DD` al final de la dirección. Ejemplo: `http://localhost:8000/?simularFecha=2026-12-11` muestra "Donaciones cerradas".
 
 ---
 

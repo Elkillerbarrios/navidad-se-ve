@@ -188,19 +188,19 @@ const ITEMS = [
      • edad:    años (puedes quitarla en los adultos)
      • regalo:  lo que le gustaría recibir */
   { id: "regalo-r01", categoria: "regalos", nombre: "R-01",
-    familia: 1, persona: "Niño", edad: 12, regalo: "Un regalo a su gusto (que no sea un carro)",
-    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🎁" },
+    familia: 1, persona: "Niño", edad: 12, regalo: "Muñeco de Spider-Man con luces y sonido",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 25000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo-spiderman.jpg", icono: "🕷️" },
 
   { id: "regalo-r02", categoria: "regalos", nombre: "R-02",
-    familia: 1, persona: "Niña", edad: 10, regalo: "Computadora de juguete",
-    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "💻" },
+    familia: 1, persona: "Niña", edad: 10, regalo: "Computador educativo de juguete (español / inglés)",
+    cantidad: 1, tipo: "reutilizable", precioAprox: 30000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo-computador.jpg", icono: "💻" },
 
   { id: "regalo-r03", categoria: "regalos", nombre: "R-03",
     familia: 1, persona: "Niño", edad: 8, regalo: "Muñeco robot",
-    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo.jpg", icono: "🤖" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: 30000, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/regalo-robot.jpg", icono: "🤖" },
 
   /* ---------- ROPA · Familia 1 (Cena 1) ----------
      Un paquete por persona. Mismos campos que los regalos, pero en vez de

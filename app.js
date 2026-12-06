@@ -110,6 +110,43 @@
     el.querySelector(".barra__relleno").style.width = pct + "%";
   }
 
+  /* ---------- Reloj en cuenta regresiva ----------
+     Cuenta hasta las 11:59:59 p. m. (hora de Colombia) del día límite. */
+  function iniciarReloj(c) {
+    const fin = Date.parse(`${CONFIG.fechaLimiteDonaciones}T23:59:59-05:00`);
+    // Con ?simularFecha=AAAA-MM-DD el reloj arranca a las 12:00 a. m. de ese día
+    const simulada = new URLSearchParams(location.search).get("simularFecha");
+    const desfase = simulada && leerFecha(simulada)
+      ? Date.parse(`${simulada}T00:00:00-05:00`) - Date.now() : 0;
+    const ahora = () => Date.now() + desfase;
+
+    c.classList.add("contador--reloj");
+    c.innerHTML = `<span class="contador__titulo">⏳ Las donaciones cierran en</span>
+      <div class="reloj" role="timer" aria-live="off">
+        ${["dias", "horas", "minutos", "segundos"].map((k) =>
+          `<div class="reloj__caja"><span class="reloj__n" data-k="${k}">00</span><span class="reloj__k" data-et="${k}"></span></div>`).join("")}
+      </div>
+      <small class="contador__fecha">${esc(capitalizar(limiteTexto))}, 11:59 p. m.</small>`;
+
+    const n = (k) => c.querySelector(`[data-k="${k}"]`);
+    const et = (k) => c.querySelector(`[data-et="${k}"]`);
+    const dos = (x) => String(x).padStart(2, "0");
+    function tic() {
+      const resta = Math.max(0, fin - ahora());
+      if (resta === 0) { location.reload(); return; }   // al llegar a cero, la página se cierra sola
+      const s = Math.floor(resta / 1000);
+      const v = { dias: Math.floor(s / 86400), horas: Math.floor(s / 3600) % 24,
+                  minutos: Math.floor(s / 60) % 60, segundos: s % 60 };
+      Object.keys(v).forEach((k) => { n(k).textContent = dos(v[k]); });
+      et("dias").textContent = v.dias === 1 ? "día" : "días";
+      et("horas").textContent = v.horas === 1 ? "hora" : "horas";
+      et("minutos").textContent = "min";
+      et("segundos").textContent = "seg";
+    }
+    tic();
+    setInterval(tic, 1000);
+  }
+
   /* ---------- Encabezado, contador y progreso ---------- */
   function pintarEncabezado() {
     $("#nombre-evento").textContent = nombreEvento;
@@ -123,14 +160,8 @@
       c.classList.add("contador--cerrado");
       c.innerHTML = `<span class="contador__icono" aria-hidden="true">🎄</span>
         <span class="contador__texto">Donaciones cerradas, ¡gracias!</span>`;
-    } else if (diasRestantes === 0) {
-      c.innerHTML = `<span class="contador__num">¡Hoy!</span>
-        <span class="contador__texto">Es el último día para cerrar donaciones (${esc(limiteTexto)})</span>`;
     } else {
-      c.innerHTML = `<span class="contador__pre">${diasRestantes === 1 ? "Falta" : "Faltan"}</span>
-        <span class="contador__num">${diasRestantes}</span>
-        <span class="contador__texto">${diasRestantes === 1 ? "día" : "días"} para cerrar donaciones
-        <small>(${esc(limiteTexto)})</small></span>`;
+      iniciarReloj(c);
     }
 
     const p = progreso(ITEMS);

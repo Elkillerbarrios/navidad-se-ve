@@ -460,3 +460,22 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
 /* Por defecto la foto llena el recuadro; con imagenCompleta: true (en data.js) se ve entera */
 .tarjeta__media img { object-fit: cover; padding: 0; }
 .tarjeta__media img.img--completa { object-fit: contain; padding: 6px; }
+
+/* ---------- Reloj en cuenta regresiva ---------- */
+.contador--reloj { flex-direction: column; gap: 10px; padding: 16px 12px; }
+.contador__titulo { font-weight: 800; font-size: 1rem; letter-spacing: .01em; }
+.reloj { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 380px; }
+.reloj__caja {
+  display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px;
+  border-radius: 12px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25);
+}
+.reloj__n {
+  font-family: var(--fuente-titulo); font-size: clamp(1.9rem, 9vw, 2.4rem); line-height: 1;
+  color: var(--dorado-suave); font-variant-numeric: tabular-nums;
+}
+.reloj__k { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; opacity: .9; }
+.contador__fecha { font-weight: 600; opacity: .85; }
+
+/* Regalos: las fotos son verticales, así que la foto es más alta */
+.tarjeta--cat-regalos .tarjeta__media:has(img) { height: 280px; }
+.tarjeta--cat-regalos .tarjeta__media img { object-position: center 35%; }
