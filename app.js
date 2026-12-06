@@ -62,8 +62,14 @@
   /* ---------- Cenas ---------- */
   // Solo las cenas abiertas reciben donaciones; las demás salen en "Próximas cenas"
   const todasLasCenas = CENAS.slice().sort((x, y) => x.numero - y.numero);
-  const cenas = todasLasCenas.filter((c) => c.abierta !== false);
-  const proximas = todasLasCenas.filter((c) => c.abierta === false);
+  // Vista privada: con ?vista=privada al final de la dirección también se abren
+  // las cenas marcadas con abierta: "privada" (el público no las ve).
+  const vistaPrivada = new URLSearchParams(location.search).get("vista") === "privada";
+  const estaAbierta = (c) => c.abierta !== false && (c.abierta !== "privada" || vistaPrivada);
+  const cenas = todasLasCenas.filter(estaAbierta);
+  const proximas = todasLasCenas.filter((c) => !estaAbierta(c));
+  // Regalos y ropa de una familia solo se muestran si su cena está abierta (Familia N = Cena N)
+  const ITEMS_VISIBLES = ITEMS.filter((i) => !i.familia || cenas.some((c) => c.numero === Number(i.familia)));
   const unaSolaCena = cenas.length === 1;
 
   function fechaCorta(cena) {
@@ -155,6 +161,13 @@
     $("#fechas-cenas").textContent = CONFIG.fechasCenas || "";
     $("#lugar").textContent = CONFIG.lugar || "";
 
+    if (vistaPrivada) {
+      const v = document.createElement("p");
+      v.className = "aviso-privada";
+      v.textContent = `🔒 Vista privada: estás viendo ${unirLista(cenas.map((x) => "Cena " + x.numero))}. El público solo ve las cenas abiertas.`;
+      document.body.prepend(v);
+    }
+
     const c = $("#contador");
     if (cerrado) {
       c.classList.add("contador--cerrado");
@@ -164,7 +177,7 @@
       iniciarReloj(c);
     }
 
-    const p = progreso(ITEMS);
+    const p = progreso(ITEMS_VISIBLES);
     $("#pct-general").textContent = p.pct + " %";
     pintarBarra($("#barra-general"), p.pct);
     $("#nota-general").textContent =
@@ -186,7 +199,7 @@
   function pintarFiltros() {
     const opciones = [{ id: "todo", nombre: "Todo", icono: "✨" }].concat(CATEGORIAS);
     $("#filtros").innerHTML = opciones.map((c) => {
-      const items = c.id === "todo" ? ITEMS : ITEMS.filter((i) => i.categoria === c.id);
+      const items = c.id === "todo" ? ITEMS_VISIBLES : ITEMS_VISIBLES.filter((i) => i.categoria === c.id);
       const p = progreso(items);
       const activo = c.id === filtro;
       return `<button class="filtro${activo ? " filtro--activo" : ""}" role="tab"
@@ -214,7 +227,7 @@
   });
 
   /* ---------- Regalos y ropa: para quién es ---------- */
-  const ARTICULO = { "niño": "un niño", "niña": "una niña", "mamá": "la mamá", "papá": "el papá" };
+  const ARTICULO = { "niño": "un niño", "niña": "una niña", "joven": "un joven", "mamá": "la mamá", "papá": "el papá" };
   const TALLAS = [
     { k: "camisa", nombre: "Camisa", icono: "👕" },
     { k: "pantalon", nombre: "Pantalón", icono: "👖" },
@@ -222,7 +235,7 @@
   ];
   const minuscula = (t) => t.charAt(0).toLowerCase() + t.slice(1);
   /** Emoji de niño o niña que va al lado de la camisa o del regalo */
-  const EMOJI_PERSONA = { "niño": "👦🏽", "niña": "👧🏼" };   // niño: color piel y pelo negro · niña: piel clara y pelo mono
+  const EMOJI_PERSONA = { "niño": "👦🏽", "niña": "👧🏼", "joven": "🧑🏽" };   // niño: color piel y pelo negro · niña: piel clara y pelo mono
   const emojiPersona = (item) => EMOJI_PERSONA[String(item.persona || "").trim().toLowerCase()] || "";
 
   /** "un niño de 12 años", "la mamá" */
@@ -332,7 +345,7 @@
   function pintarCatalogo() {
     const cats = filtro === "todo" ? CATEGORIAS : CATEGORIAS.filter((c) => c.id === filtro);
     $("#catalogo").innerHTML = cats.map((c) => {
-      const items = ITEMS.filter((i) => i.categoria === c.id);
+      const items = ITEMS_VISIBLES.filter((i) => i.categoria === c.id);
       if (!items.length) return "";
       const p = progreso(items);
       return `<section class="categoria" aria-labelledby="cat-${c.id}">
@@ -527,7 +540,7 @@
   $("#catalogo").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-ayudar]");
     if (!b || cerrado) return;
-    const item = ITEMS.find((i) => i.id === b.dataset.ayudar);
+    const item = ITEMS_VISIBLES.find((i) => i.id === b.dataset.ayudar);
     if (item) abrirDialogo(item);
   });
 

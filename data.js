@@ -51,14 +51,16 @@ const CONFIG = {
    • parque: nombre del parque, por ejemplo "Parque San Pío".
    • abierta: true  → la cena recibe donaciones (sale en tarjetas y progreso).
               false → aparece en "Próximas cenas" y aún no se puede elegir.
+              "privada" → solo se ve con ?vista=privada al final de la dirección
+                          (para revisarla antes de mostrarla al público).
      Para abrir la siguiente cena, cambia su false por true.
    Puede haber hasta 2 cenas el mismo día (usan el mismo juego de mesa).
    Las cenas del mismo día se agrupan solas en la sección "Las cenas".
    -------------------------------------------------------------------------- */
 const CENAS = [
   { numero: 1, fecha: "2026-12-11", hora: "7:00 p. m.", parque: "Parque San Pío", abierta: true },
-  { numero: 2, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
-  { numero: 3, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
+  { numero: 2, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: "privada" },
+  { numero: 3, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: "privada" },
   { numero: 4, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false },
   { numero: 5, fecha: "POR DEFINIR", hora: "POR DEFINIR", parque: "POR DEFINIR", abierta: false }
 ];
@@ -229,5 +231,47 @@ const ITEMS = [
   { id: "ropa-p05", categoria: "ropa", nombre: "P-05",
     familia: 1, persona: "Papá", tallas: { camisa: "L", pantalon: "34" },
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👔" }
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👔" },
+
+  /* ---------- ROPA · Familia 2 (Cena 2, vista privada) ---------- */
+  { id: "ropa-p06", categoria: "ropa", nombre: "P-06",
+    familia: 2, persona: "Mamá", tallas: { camisa: "S", pantalon: "12-14" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+
+  { id: "ropa-p07", categoria: "ropa", nombre: "P-07",
+    familia: 2, persona: "Niña", edad: 3, tallas: { camisa: "4", pantalon: "4" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+
+  { id: "ropa-p08", categoria: "ropa", nombre: "P-08",
+    familia: 2, persona: "Niña", edad: 3, tallas: { camisa: "4", pantalon: "4" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+
+  { id: "ropa-p09", categoria: "ropa", nombre: "P-09",
+    familia: 2, persona: "Niño", edad: 9, tallas: { camisa: "16", pantalon: "12" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" },
+
+  /* ---------- ROPA · Familia 3 (Cena 3, vista privada) ---------- */
+  { id: "ropa-p10", categoria: "ropa", nombre: "P-10",
+    familia: 3, persona: "Mamá", tallas: { camisa: "L", pantalon: "16" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+
+  { id: "ropa-p11", categoria: "ropa", nombre: "P-11",
+    familia: 3, persona: "Joven", edad: 17, tallas: { camisa: "M", pantalon: "30" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" },
+
+  { id: "ropa-p12", categoria: "ropa", nombre: "P-12",
+    familia: 3, persona: "Niña", edad: 12, tallas: { camisa: "16", pantalon: "16" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+
+  { id: "ropa-p13", categoria: "ropa", nombre: "P-13",
+    familia: 3, persona: "Niño", edad: 3, tallas: { camisa: "4", pantalon: "4" },
+    cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
+    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👕" }
 ];

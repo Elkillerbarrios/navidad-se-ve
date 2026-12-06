@@ -479,3 +479,10 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
 /* Regalos: las fotos son verticales, así que la foto es más alta */
 .tarjeta--cat-regalos .tarjeta__media:has(img) { height: 280px; }
 .tarjeta--cat-regalos .tarjeta__media img { object-position: center 35%; }
+
+/* Aviso de vista privada (solo con ?vista=privada) */
+.aviso-privada {
+  margin: 0; padding: .6rem 1rem; text-align: center;
+  background: #2b2b2b; color: #fff; font-size: .85rem; font-weight: 600;
+  position: relative; z-index: 5;
+}
