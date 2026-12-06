@@ -70,7 +70,16 @@
   const proximas = todasLasCenas.filter((c) => !estaAbierta(c));
   // Regalos y ropa de una familia solo se muestran si su cena está abierta (Familia N = Cena N)
   const ITEMS_VISIBLES = ITEMS.filter((i) => !i.familia || cenas.some((c) => c.numero === Number(i.familia)));
-  const unaSolaCena = cenas.length === 1;
+  // Con varias cenas abiertas (vista privada) se ve una cena a la vez:
+  // su familia, sus ítems por cena y lo que se comparte entre cenas.
+  let cenaSel = cenas.length > 1 ? cenas[0].numero : null;
+  try {
+    const guardada = +sessionStorage.getItem("cenaSel");
+    if (cenaSel && cenas.some((c) => c.numero === guardada)) cenaSel = guardada;
+  } catch (e) { /* sin almacenamiento */ }
+  const cenasActivas = () => (cenaSel ? cenas.filter((c) => c.numero === cenaSel) : cenas);
+  const itemsActivos = () => ITEMS_VISIBLES.filter((i) => !i.familia || !cenaSel || Number(i.familia) === cenaSel);
+  const unaSola = () => cenasActivas().length === 1;
 
   function fechaCorta(cena) {
     const f = leerFecha(cena.fecha);
@@ -95,7 +104,7 @@
 
   /** Cada combinación ítem + cena cuenta como un espacio por cubrir */
   function espacios(item) {
-    if (item.tipo === "porCena") return cenas.map((c) => estadoCena(item, c.numero));
+    if (item.tipo === "porCena") return cenasActivas().map((c) => estadoCena(item, c.numero));
     return [normEstado(item.estado)];
   }
   function estadoGeneral(item) {
@@ -177,11 +186,7 @@
       iniciarReloj(c);
     }
 
-    const p = progreso(ITEMS_VISIBLES);
-    $("#pct-general").textContent = p.pct + " %";
-    pintarBarra($("#barra-general"), p.pct);
-    $("#nota-general").textContent =
-      `${p.completos} de ${p.total} espacios ya tienen quien los cubra. Los ítems "por cena" cuentan una vez por cada cena.`;
+    pintarProgresoGeneral();
 
     if (!numeroWA) {
       const aviso = document.createElement("p");
@@ -189,6 +194,50 @@
       aviso.textContent = "⚠️ Falta configurar el número de WhatsApp en data.js (numeroWhatsApp).";
       $(".resumen").appendChild(aviso);
     }
+  }
+
+  function pintarProgresoGeneral() {
+    const p = progreso(itemsActivos());
+    $("#pct-general").textContent = p.pct + " %";
+    pintarBarra($("#barra-general"), p.pct);
+    $("#nota-general").textContent =
+      `${p.completos} de ${p.total} espacios ya tienen quien los cubra. Los ítems "por cena" cuentan una vez por cada cena.`;
+  }
+
+  /* ---------- Selector de cena (solo con varias cenas abiertas) ---------- */
+  function pintarSelectorCena() {
+    if (!cenaSel) return;
+    let nav = $("#selector-cena");
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.id = "selector-cena";
+      nav.className = "panel selector-cena";
+      nav.setAttribute("aria-label", "Elegir cena");
+      $("main").prepend(nav);
+      nav.addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-cena]");
+        if (!b) return;
+        cenaSel = +b.dataset.cena;
+        try { sessionStorage.setItem("cenaSel", cenaSel); } catch (e) { /* nada */ }
+        pintarSelectorCena();
+        pintarProgresoGeneral();
+        pintarFiltros();
+        pintarCatalogo();
+      });
+    }
+    nav.innerHTML = `<p class="selector-cena__titulo">Ver lo que necesita cada cena</p>
+      <div class="selector-cena__lista" role="tablist">` + cenas.map((c) => {
+      const antes = cenaSel; cenaSel = c.numero;
+      const p = progreso(itemsActivos());
+      cenaSel = antes;
+      const activo = c.numero === cenaSel;
+      const sub = [fechaCorta(c), definido(c.hora) ? c.hora : ""].filter(Boolean).join(" · ") || "Fecha por definir";
+      return `<button class="cena-btn${activo ? " cena-btn--activo" : ""}" role="tab" aria-selected="${activo}" data-cena="${c.numero}">
+          <strong>Cena ${c.numero}</strong>
+          <small>🏠 Familia ${c.numero} · ${esc(sub)}</small>
+          <span class="cena-btn__pct">${p.pct} %</span>
+        </button>`;
+    }).join("") + `</div>`;
   }
 
   /* ---------- Filtros por categoría ---------- */
@@ -199,7 +248,7 @@
   function pintarFiltros() {
     const opciones = [{ id: "todo", nombre: "Todo", icono: "✨" }].concat(CATEGORIAS);
     $("#filtros").innerHTML = opciones.map((c) => {
-      const items = c.id === "todo" ? ITEMS_VISIBLES : ITEMS_VISIBLES.filter((i) => i.categoria === c.id);
+      const items = c.id === "todo" ? itemsActivos() : itemsActivos().filter((i) => i.categoria === c.id);
       const p = progreso(items);
       const activo = c.id === filtro;
       return `<button class="filtro${activo ? " filtro--activo" : ""}" role="tab"
@@ -290,8 +339,8 @@
 
     let usoEtiqueta = "";
     if (item.tipo === "porCena") {
-      usoEtiqueta = unaSolaCena
-        ? `<p class="uso uso--cena">🍽️ Para la Cena ${cenas[0].numero}</p>`
+      usoEtiqueta = unaSola()
+        ? `<p class="uso uso--cena">🍽️ Para la Cena ${cenasActivas()[0].numero}</p>`
         : `<p class="uso uso--cena">🍽️ Se necesita uno para cada cena</p>`;
     } else if (esLogistica) {
       usoEtiqueta = `<p class="uso">♻️ Se usa en todas las cenas</p>`;
@@ -299,7 +348,7 @@
 
     let listaCenas = "";
     if (item.tipo === "porCena") {
-      listaCenas = `<ul class="cenas-item" aria-label="Estado por cena">` + cenas.map((c) => {
+      listaCenas = `<ul class="cenas-item" aria-label="Estado por cena">` + cenasActivas().map((c) => {
         const e = estadoCena(item, c.numero);
         const fc = fechaCorta(c);
         const txt = e === "comprometido" ? "✓ cubierta" : e === "parcial" ? "parcial" : "disponible";
@@ -345,7 +394,7 @@
   function pintarCatalogo() {
     const cats = filtro === "todo" ? CATEGORIAS : CATEGORIAS.filter((c) => c.id === filtro);
     $("#catalogo").innerHTML = cats.map((c) => {
-      const items = ITEMS_VISIBLES.filter((i) => i.categoria === c.id);
+      const items = itemsActivos().filter((i) => i.categoria === c.id);
       if (!items.length) return "";
       const p = progreso(items);
       return `<section class="categoria" aria-labelledby="cat-${c.id}">
@@ -469,10 +518,10 @@
   const estadoDialogo = { item: null, forma: null };
 
   /** Con una sola cena abierta no se pregunta: se usa esa cena */
-  const cenaUnica = () => (unaSolaCena ? [cenas[0].numero] : []);
+  const cenaUnica = () => (unaSola() ? [cenasActivas()[0].numero] : []);
 
   function cenasElegidas() {
-    if (estadoDialogo.item && estadoDialogo.item.tipo === "porCena" && unaSolaCena) return cenaUnica();
+    if (estadoDialogo.item && estadoDialogo.item.tipo === "porCena" && unaSola()) return cenaUnica();
     return Array.from(dialogo.querySelectorAll('input[name="cena"]:checked')).map((i) => +i.value);
   }
   function actualizarVistaPrevia() {
@@ -490,7 +539,7 @@
   function abrirDialogo(item) {
     const formas = (item.formasDeAyuda || []).filter((f) => FORMAS[f]);
     const porCena = item.tipo === "porCena";
-    const preguntarCena = porCena && !unaSolaCena;
+    const preguntarCena = porCena && !unaSola();
 
     // Ítem sencillo: una sola forma y no hay que elegir cena → directo a WhatsApp
     if (formas.length <= 1 && !preguntarCena) {
@@ -546,6 +595,7 @@
 
   /* ---------- Arranque ---------- */
   pintarEncabezado();
+  pintarSelectorCena();
   pintarFiltros();
   pintarCatalogo();
   pintarCenas();
