@@ -293,8 +293,10 @@
     const base = ARTICULO[p.toLowerCase()] || p;
     return item.edad ? `${base} de ${item.edad} años` : base;
   }
+  // Prendas que ya alguien regaló (campo opcional "cubierto": ["pantalon"])
+  const prendaCubierta = (item, k) => Array.isArray(item.cubierto) && item.cubierto.includes(k);
   function tallasTexto(item) {
-    return TALLAS.filter((t) => item.tallas && definido(item.tallas[t.k]))
+    return TALLAS.filter((t) => item.tallas && definido(item.tallas[t.k]) && !prendaCubierta(item, t.k))
       .map((t) => `${minuscula(t.nombre)} talla ${item.tallas[t.k]}`).join(", ");
   }
   function bloquePersona(item) {
@@ -309,9 +311,17 @@
           <p class="deseo__v">${esc(item.regalo)}</p>
         </div>`;
     } else if (item.tallas) {
-      cuerpo = `<ul class="tallas" aria-label="Tallas">` + TALLAS.filter((t) => definido(item.tallas[t.k])).map((t) =>
-        `<li class="talla"><span class="talla__i" aria-hidden="true">${t.icono}</span>
-          <span class="talla__k">${t.nombre}</span><strong class="talla__v">${esc(item.tallas[t.k])}</strong></li>`).join("") + `</ul>`;
+      const prendas = TALLAS.filter((t) => definido(item.tallas[t.k]));
+      const faltan = prendas.filter((t) => !prendaCubierta(item, t.k));
+      cuerpo = `<ul class="tallas" aria-label="Tallas">` + prendas.map((t) => {
+        const lista = prendaCubierta(item, t.k);
+        return `<li class="talla${lista ? " talla--cubierta" : ""}"><span class="talla__i" aria-hidden="true">${lista ? "✅" : t.icono}</span>
+          <span class="talla__k">${t.nombre}</span><strong class="talla__v">${esc(item.tallas[t.k])}</strong>
+          ${lista ? `<span class="talla__ok">Ya la regalaron</span>` : ""}</li>`;
+      }).join("") + `</ul>`;
+      if (faltan.length && faltan.length < prendas.length) {
+        cuerpo += `<p class="falta">Solo falta: <strong>${unirLista(faltan.map((t) => minuscula(t.nombre) + " talla " + item.tallas[t.k]))}</strong></p>`;
+      }
     }
     return etiquetas + cuerpo;
   }

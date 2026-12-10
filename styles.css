@@ -502,3 +502,10 @@ h1, h2, h3, .hero__titulo, .hero__frase, .contador__num, .progreso__pct, .dia__n
 .cena-btn__pct { font-size: .8rem; font-weight: 800; color: var(--verde); }
 .cena-btn--activo { background: var(--rojo, #a32a2a); border-color: transparent; color: var(--blanco); }
 .cena-btn--activo small, .cena-btn--activo .cena-btn__pct { color: var(--dorado-suave); }
+
+/* Ropa con una prenda ya regalada */
+.talla--cubierta { background: var(--verde-claro); border-color: #b9dcc6; }
+.talla--cubierta .talla__v { color: var(--verde); text-decoration: line-through; text-decoration-thickness: 2px; }
+.talla__ok { font-size: .7rem; font-weight: 700; color: var(--verde); }
+.falta { margin: 10px 0 0; font-size: .92rem; color: var(--tinta); }
+.falta strong { color: var(--rojo-osc); }

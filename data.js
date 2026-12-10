@@ -216,7 +216,7 @@ const ITEMS = [
   { id: "ropa-p02", categoria: "ropa", nombre: "P-02",
     familia: 1, persona: "Niña", edad: 10, tallas: { camisa: "12", pantalon: "12" },
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+    estado: "parcial", cubierto: ["pantalon"], imagen: "assets/img/ropa.jpg", icono: "👚" },
 
   { id: "ropa-p03", categoria: "ropa", nombre: "P-03",
     familia: 1, persona: "Niño", edad: 8, tallas: { camisa: "10", pantalon: "10" },
@@ -231,13 +231,13 @@ const ITEMS = [
   { id: "ropa-p05", categoria: "ropa", nombre: "P-05",
     familia: 1, persona: "Papá", tallas: { camisa: "L", pantalon: "34" },
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👔" },
+    estado: "comprometido", imagen: "assets/img/ropa.jpg", icono: "👔" },
 
   /* ---------- ROPA · Familia 2 (Cena 2, vista privada) ---------- */
   { id: "ropa-p06", categoria: "ropa", nombre: "P-06",
     familia: 2, persona: "Mamá", tallas: { camisa: "S", pantalon: "12-14" },
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+    estado: "comprometido", imagen: "assets/img/ropa.jpg", icono: "👚" },
 
   { id: "ropa-p07", categoria: "ropa", nombre: "P-07",
     familia: 2, persona: "Niña", edad: 3, tallas: { camisa: "4", pantalon: "4" },
@@ -268,7 +268,7 @@ const ITEMS = [
   { id: "ropa-p12", categoria: "ropa", nombre: "P-12",
     familia: 3, persona: "Niña", edad: 12, tallas: { camisa: "16", pantalon: "16" },
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+    estado: "parcial", cubierto: ["pantalon"], imagen: "assets/img/ropa.jpg", icono: "👚" },
 
   { id: "ropa-p13", categoria: "ropa", nombre: "P-13",
     familia: 3, persona: "Niño", edad: 3, tallas: { camisa: "4", pantalon: "4" },
