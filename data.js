@@ -226,7 +226,7 @@ const ITEMS = [
   { id: "ropa-p04", categoria: "ropa", nombre: "P-04",
     familia: 1, persona: "Mamá", tallas: { camisa: "M", pantalon: "30" },
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/ropa.jpg", icono: "👚" },
+    estado: "comprometido", imagen: "assets/img/ropa.jpg", icono: "👚" },
 
   { id: "ropa-p05", categoria: "ropa", nombre: "P-05",
     familia: 1, persona: "Papá", tallas: { camisa: "L", pantalon: "34" },
