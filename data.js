@@ -179,7 +179,7 @@ const ITEMS = [
   { id: "kola-hipinto", categoria: "bebidas", nombre: "Kola Hipinto con hielo y limón",
     detalle: "La gaseosa típica de Santander, con su hielo y sus limones.", cantidad: 1,
     tipo: "porCena", precioAprox: 17000, formasDeAyuda: ["donar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    estado: { 1: "comprometido", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/kola-hipinto.jpg", icono: "🥤" },
 
   /* ---------- REGALOS DE NAVIDAD · Familia 1 (Cena 1) ----------
@@ -202,7 +202,7 @@ const ITEMS = [
   { id: "regalo-r03", categoria: "regalos", nombre: "R-03",
     familia: 1, persona: "Niño", edad: 8, regalo: "Muñeco robot",
     cantidad: 1, tipo: "reutilizable", precioAprox: 30000, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo-robot.jpg", icono: "🤖" },
+    estado: "comprometido", imagen: "assets/img/regalo-robot.jpg", icono: "🤖" },
 
   /* ---------- ROPA · Familia 1 (Cena 1) ----------
      Un paquete por persona. Mismos campos que los regalos, pero en vez de
