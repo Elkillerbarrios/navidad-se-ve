@@ -109,11 +109,11 @@ const ITEMS = [
   /* ---------- LOGÍSTICA · se usa en las 5 cenas ---------- */
   { id: "mesas", categoria: "logistica", nombre: "Mesas", cantidad: 2,
     tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["donar", "prestar"],
-    estado: "disponible", imagen: "assets/img/mesa.jpg", icono: "🪵" },
+    estado: "comprometido", imagen: "assets/img/mesa.jpg", icono: "🪵" },
 
   { id: "sillas", categoria: "logistica", nombre: "Sillas", cantidad: 6,
     tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["donar", "prestar"],
-    estado: "disponible", imagen: "assets/img/silla.jpg", icono: "🪑" },
+    estado: "comprometido", imagen: "assets/img/silla.jpg", icono: "🪑" },
 
   { id: "mantel", categoria: "logistica", nombre: "Mantel blanco", cantidad: 1,
     tipo: "reutilizable", precioAprox: 45000, formasDeAyuda: ["donar", "prestar"],
@@ -134,7 +134,7 @@ const ITEMS = [
   { id: "transporte", categoria: "logistica", nombre: "Transporte de mesas y sillas entre parques",
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["prestar", "hacer"],
     detalle: "Un carro o camioneta para llevar el juego de mesa de un parque a otro.",
-    estado: "disponible", imagenCompleta: true, imagen: "assets/img/transporte.jpg", icono: "🚚" },
+    estado: "comprometido", imagenCompleta: true, imagen: "assets/img/transporte.jpg", icono: "🚚" },
 
   /* ---------- LOGÍSTICA · una por cena ---------- */
   { id: "platos-servilletas", categoria: "logistica",
