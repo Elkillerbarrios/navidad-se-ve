@@ -117,7 +117,7 @@ const ITEMS = [
 
   { id: "mantel", categoria: "logistica", nombre: "Mantel blanco", cantidad: 1,
     tipo: "reutilizable", precioAprox: 45000, formasDeAyuda: ["donar", "prestar"],
-    estado: "disponible", imagen: "assets/img/mantel.jpg", icono: "🧺" },
+    estado: "comprometido", imagen: "assets/img/mantel.jpg", icono: "🧺" },
 
   { id: "camino-mesa", categoria: "logistica", nombre: "Camino de mesa rojo", cantidad: 1,
     tipo: "reutilizable", precioAprox: 25000, formasDeAyuda: ["donar", "prestar"],
@@ -125,11 +125,11 @@ const ITEMS = [
 
   { id: "candelabro", categoria: "logistica", nombre: "Candelabro", cantidad: 1,
     tipo: "reutilizable", precioAprox: 40000, formasDeAyuda: ["donar", "prestar"],
-    estado: "disponible", imagen: "assets/img/candelabro.jpg", icono: "🕯️" },
+    estado: "comprometido", imagen: "assets/img/candelabro.jpg", icono: "🕯️" },
 
   { id: "jarron", categoria: "logistica", nombre: "Jarrón", cantidad: 1,
     tipo: "reutilizable", precioAprox: 30000, formasDeAyuda: ["donar", "prestar"],
-    estado: "disponible", imagen: "assets/img/jarron.jpg", icono: "🏺" },
+    estado: "comprometido", imagen: "assets/img/jarron.jpg", icono: "🏺" },
 
   { id: "transporte", categoria: "logistica", nombre: "Transporte de mesas y sillas entre parques",
     cantidad: 1, tipo: "reutilizable", precioAprox: null, formasDeAyuda: ["prestar", "hacer"],
@@ -146,7 +146,7 @@ const ITEMS = [
 
   { id: "flores", categoria: "logistica", nombre: "Flores (arreglo pequeño)", cantidad: 1,
     tipo: "porCena", precioAprox: 25000, formasDeAyuda: ["donar"],
-    estado: { 1: "disponible", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
+    estado: { 1: "comprometido", 2: "disponible", 3: "disponible", 4: "disponible", 5: "disponible" },
     imagen: "assets/img/flores.jpg", icono: "💐" },
 
   /* ---------- COMIDA · una por cena ---------- */
