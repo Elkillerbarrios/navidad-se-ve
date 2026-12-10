@@ -140,7 +140,7 @@ const ITEMS = [
   { id: "platos-servilletas", categoria: "logistica",
     nombre: "Paquete de Platos y Servilletas Desechables con Diseños Navideños 200 Piezas",
     // Un solo paquete alcanza para las 5 cenas
-    cantidad: 1, tipo: "reutilizable", precioAprox: 94000, formasDeAyuda: ["donar"],
+    cantidad: 1, tipo: "reutilizable", precioAprox: 20000, formasDeAyuda: ["donar"],
     estado: "disponible",
     imagenCompleta: true, imagen: "assets/img/platos-servilletas.jpg", icono: "🍽️" },
 
@@ -197,7 +197,7 @@ const ITEMS = [
   { id: "regalo-r02", categoria: "regalos", nombre: "R-02",
     familia: 1, persona: "Niña", edad: 10, regalo: "Computador educativo de juguete (español / inglés)",
     cantidad: 1, tipo: "reutilizable", precioAprox: 30000, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo-computador.jpg", icono: "💻" },
+    estado: "comprometido", imagen: "assets/img/regalo-computador.jpg", icono: "💻" },
 
   { id: "regalo-r03", categoria: "regalos", nombre: "R-03",
     familia: 1, persona: "Niño", edad: 8, regalo: "Muñeco robot",
