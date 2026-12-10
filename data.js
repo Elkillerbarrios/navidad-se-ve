@@ -192,7 +192,7 @@ const ITEMS = [
   { id: "regalo-r01", categoria: "regalos", nombre: "R-01",
     familia: 1, persona: "Niño", edad: 12, regalo: "Muñeco de Spider-Man con luces y sonido",
     cantidad: 1, tipo: "reutilizable", precioAprox: 25000, formasDeAyuda: ["apadrinar"],
-    estado: "disponible", imagen: "assets/img/regalo-spiderman.jpg", icono: "🕷️" },
+    estado: "comprometido", imagen: "assets/img/regalo-spiderman.jpg", icono: "🕷️" },
 
   { id: "regalo-r02", categoria: "regalos", nombre: "R-02",
     familia: 1, persona: "Niña", edad: 10, regalo: "Computador educativo de juguete (español / inglés)",
